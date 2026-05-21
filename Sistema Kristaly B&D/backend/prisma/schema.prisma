@@ -1,0 +1,200 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+enum Rol {
+  ADMIN
+  CLIENTA
+}
+
+enum EstadoCita {
+  PENDIENTE
+  CONFIRMADA
+  COMPLETADA
+  CANCELADA
+}
+
+enum EstadoCanje {
+  PENDIENTE
+  USADO
+  EXPIRADO
+}
+
+enum TipoNotificacion {
+  CITA
+  PUNTOS
+  BENEFICIO
+  GENERAL
+}
+
+model Usuario {
+  id               Int       @id @default(autoincrement())
+  nombre           String
+  email            String    @unique
+  password         String
+  rol              Rol       @default(CLIENTA)
+  telefono         String?
+  fecha_nacimiento DateTime?
+  puntos              Int       @default(0)
+  activo              Boolean   @default(true)
+  password_cambiada   Boolean   @default(false)
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+
+  citas              Cita[]
+  visitas            Visita[]
+  canjes             Canje[]
+  notificaciones     Notificacion[]
+  recomendaciones_ia RecomendacionIA[]
+
+  @@map("usuarios")
+}
+
+model Servicio {
+  id                Int      @id @default(autoincrement())
+  nombre            String
+  descripcion       String?
+  precio            Decimal  @db.Decimal(10, 2)
+  duracion_minutos  Int
+  activo            Boolean  @default(true)
+  created_at        DateTime @default(now())
+
+  detalles_visita DetalleVisita[]
+
+  @@map("servicios")
+}
+
+model BloqueHorario {
+  id          Int     @id @default(autoincrement())
+  nombre      String
+  hora_inicio String
+  hora_fin    String
+  activo      Boolean @default(true)
+
+  citas Cita[]
+
+  @@map("bloques_horarios")
+}
+
+model Cita {
+  id         Int        @id @default(autoincrement())
+  clienta_id Int
+  bloque_id  Int
+  fecha      DateTime   @db.Date
+  estado     EstadoCita @default(PENDIENTE)
+  notas      String?
+  created_at DateTime   @default(now())
+  updated_at DateTime   @updatedAt
+
+  clienta Usuario       @relation(fields: [clienta_id], references: [id])
+  bloque  BloqueHorario @relation(fields: [bloque_id], references: [id])
+  visita  Visita?
+
+  @@unique([fecha, bloque_id])
+  @@map("citas")
+}
+
+model Visita {
+  id             Int      @id @default(autoincrement())
+  clienta_id     Int
+  cita_id        Int?     @unique
+  fecha          DateTime
+  total_pagado   Decimal  @db.Decimal(10, 2)
+  puntos_ganados Int
+  created_at     DateTime @default(now())
+
+  clienta         Usuario         @relation(fields: [clienta_id], references: [id])
+  cita            Cita?           @relation(fields: [cita_id], references: [id])
+  detalles_visita DetalleVisita[]
+
+  @@map("visitas")
+}
+
+model DetalleVisita {
+  id          Int     @id @default(autoincrement())
+  visita_id   Int
+  servicio_id Int
+  precio      Decimal @db.Decimal(10, 2)
+
+  visita   Visita   @relation(fields: [visita_id], references: [id])
+  servicio Servicio @relation(fields: [servicio_id], references: [id])
+
+  @@map("detalle_visita")
+}
+
+model Beneficio {
+  id                Int      @id @default(autoincrement())
+  nombre            String
+  descripcion       String?
+  puntos_requeridos Int
+  activo            Boolean  @default(true)
+  created_at        DateTime @default(now())
+
+  canjes Canje[]
+
+  @@map("beneficios")
+}
+
+model Canje {
+  id                Int         @id @default(autoincrement())
+  clienta_id        Int
+  beneficio_id      Int
+  codigo            String      @unique
+  estado            EstadoCanje @default(PENDIENTE)
+  fecha_canje       DateTime?
+  fecha_expiracion  DateTime
+  created_at        DateTime    @default(now())
+
+  clienta   Usuario   @relation(fields: [clienta_id], references: [id])
+  beneficio Beneficio @relation(fields: [beneficio_id], references: [id])
+
+  @@map("canjes")
+}
+
+model Notificacion {
+  id         Int              @id @default(autoincrement())
+  clienta_id Int
+  titulo     String
+  mensaje    String
+  tipo       TipoNotificacion @default(GENERAL)
+  leida      Boolean          @default(false)
+  created_at DateTime         @default(now())
+
+  clienta Usuario @relation(fields: [clienta_id], references: [id])
+
+  @@map("notificaciones")
+}
+
+model Configuracion {
+  id    Int    @id @default(autoincrement())
+  clave String @unique
+  valor String
+
+  @@map("configuracion")
+}
+
+model DiaCerrado {
+  id    Int      @id @default(autoincrement())
+  fecha DateTime @db.Date
+  label String
+
+  @@map("dias_cerrados")
+}
+
+model RecomendacionIA {
+  id                  Int      @id @default(autoincrement())
+  clienta_id          Int
+  contenido           String
+  servicios_sugeridos String?
+  created_at          DateTime @default(now())
+
+  clienta Usuario @relation(fields: [clienta_id], references: [id])
+
+  @@map("recomendaciones_ia")
+}

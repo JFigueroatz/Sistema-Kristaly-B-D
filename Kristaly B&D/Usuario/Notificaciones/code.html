@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notificaciones | KristalyB&amp;D</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#693842",
+                    "secondary": "#795465",
+                    "on-secondary-fixed-variant": "#5f3c4d",
+                    "on-background": "#1b1c1c",
+                    "on-error": "#ffffff",
+                    "background": "#fcf9f8",
+                    "tertiary-container": "#dc9ba7",
+                    "surface-container": "#f0eded",
+                    "inverse-on-surface": "#f3f0f0",
+                    "tertiary-fixed-dim": "#f8b4c0",
+                    "surface": "#fcf9f8",
+                    "primary-fixed-dim": "#d3beef",
+                    "primary-container": "#b8a4d4",
+                    "outline": "#7b757e",
+                    "tertiary": "#844f5a",
+                    "on-secondary-container": "#7a5465",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-container-high": "#eae7e7",
+                    "primary-fixed": "#ecdcff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#ffd8e7",
+                    "on-secondary-fixed": "#2e1221",
+                    "on-primary-container": "#493962",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed-variant": "#4f3f68",
+                    "on-surface-variant": "#49454d",
+                    "inverse-surface": "#303030",
+                    "secondary-container": "#fecde1",
+                    "on-tertiary-fixed": "#350e18",
+                    "inverse-primary": "#d3beef",
+                    "on-surface": "#1b1c1c",
+                    "secondary-fixed-dim": "#e9bacd",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "on-tertiary-container": "#62323c",
+                    "surface-bright": "#fcf9f8",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#cbc4ce",
+                    "primary": "#685681",
+                    "surface-variant": "#e4e2e1",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#23133a",
+                    "tertiary-fixed": "#ffd9df",
+                    "surface-tint": "#685681"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "md": "24px",
+                    "margin-desktop": "120px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "margin-mobile": "20px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "h2": ["Playfair Display"],
+                    "h1-mobile": ["Playfair Display"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "h1": ["Playfair Display"],
+                    "h3": ["Playfair Display"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "h1-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-filter {
+            background-color: #685681;
+            color: #ffffff;
+        }
+        .notification-card {
+            transition: all 0.3s ease-in-out;
+            border-left: 4px solid transparent;
+        }
+        .notification-card.unread {
+            border-left-color: #b8a4d4;
+            background-color: #ffffff;
+        }
+        .notification-card:hover {
+            background-color: #f6f3f9;
+            transform: translateY(-2px);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #b8a4d4 0%, #f4c4d8 100%);
+        }
+        .soft-glow {
+            box-shadow: 0 4px 20px -2px rgba(104, 86, 129, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar Section -->
+<header class="bg-surface-bright dark:bg-surface-container-high shadow-sm fixed top-0 w-full z-50">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-base max-w-full mx-auto">
+<div class="font-h2 text-h2 text-primary dark:text-primary-fixed-dim">KristalyB&amp;D</div>
+<div class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Servicios</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Citas</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Galería</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Nosotros</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-primary dark:text-primary-fixed-dim relative p-2 rounded-full hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-primary rounded-full border-2 border-surface-bright"></span>
+</button>
+<button class="text-on-surface-variant dark:text-outline-variant p-2 rounded-full hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Avatar de usuario" class="w-full h-full object-cover" data-alt="A close-up professional portrait of a woman with a friendly smile, set against a soft, creamy studio background. The lighting is bright and even, reflecting a high-end beauty salon aesthetic. Her skin is glowing, and her style is modern and elegant, perfectly aligning with the KristalyB&amp;D brand colors of lila and soft pinks." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARjNmUkZe9SRyC8uF2reCwGRGGEWWcKA62kS2QSOnhsjWlkj_zx-H8DPyWEbP0rEohxWp2md9G7-1Kw_GAbx90UwKxyuDoD5B5g3z3oJfLo-oEVFfxt9F-_lntjmc9CMUzKqaUrUZ3UEkvNhpUjIYe86pOoZ2zmK2QGH9f2WWXsLbSgrkDIg9ZfLCzByDBYyJQ_p7aDC565rB3_ZBSDdC-7MlDM1_nop_KbH4MBu0p4y0YInYO-unaGv2wwfWpgZ7RFovujjeXkPM"/>
+</div>
+</div>
+</nav>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[100px] pb-xl">
+<div class="max-w-4xl mx-auto px-margin-mobile md:px-0">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-lg gap-md">
+<div>
+<h1 class="font-h1 text-h1-mobile md:text-h1 text-on-background">Notificaciones</h1>
+<p class="text-on-surface-variant font-body-md mt-xs">Gestiona tus avisos y novedades</p>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline transition-all flex items-center gap-xs">
+<span class="material-symbols-outlined !text-[20px]" data-icon="done_all">done_all</span>
+                    Marcar todas como leídas
+                </button>
+</div>
+<!-- Filters -->
+<div class="flex gap-sm overflow-x-auto pb-md scrollbar-hide no-scrollbar">
+<button class="active-filter px-lg py-sm rounded-full font-label-md text-label-md transition-all whitespace-nowrap">Todas</button>
+<button class="bg-surface-container-low text-on-surface-variant px-lg py-sm rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-all whitespace-nowrap">No leídas</button>
+<button class="bg-surface-container-low text-on-surface-variant px-lg py-sm rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-all whitespace-nowrap">Promociones</button>
+<button class="bg-surface-container-low text-on-surface-variant px-lg py-sm rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-all whitespace-nowrap">Citas</button>
+<button class="bg-surface-container-low text-on-surface-variant px-lg py-sm rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-all whitespace-nowrap">Puntos</button>
+</div>
+<!-- Notifications List -->
+<div class="space-y-sm mt-md">
+<!-- 1. Unread: Points -->
+<div class="notification-card unread soft-glow p-md rounded-xl flex items-start gap-md cursor-pointer relative overflow-hidden">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined !text-[28px]" data-icon="redeem">redeem</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-h3 text-body-lg text-on-background">¡Ganaste 17 puntos!</h3>
+<div class="w-2.5 h-2.5 bg-primary rounded-full mt-1.5" title="No leída"></div>
+</div>
+<p class="text-on-surface-variant text-body-md mt-xs">Has recibido puntos por tu última visita. ¡Canjéalos pronto!</p>
+<span class="text-label-sm font-label-sm text-outline mt-sm block">Hace 2 horas</span>
+</div>
+</div>
+<!-- 2. Unread: Appointment Confirmation -->
+<div class="notification-card unread soft-glow p-md rounded-xl flex items-start gap-md cursor-pointer relative overflow-hidden">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container flex-shrink-0">
+<span class="material-symbols-outlined !text-[28px]" data-icon="event_available">event_available</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-h3 text-body-lg text-on-background">Tu cita está confirmada</h3>
+<div class="w-2.5 h-2.5 bg-primary rounded-full mt-1.5" title="No leída"></div>
+</div>
+<p class="text-on-surface-variant text-body-md mt-xs">Te esperamos este viernes a las 10:00 AM para tu sesión de Manicura Rusa.</p>
+<span class="text-label-sm font-label-sm text-outline mt-sm block">Hace 5 horas</span>
+</div>
+</div>
+<!-- 3. Read: Promotion -->
+<div class="notification-card bg-surface-container-lowest soft-glow p-md rounded-xl flex items-start gap-md cursor-pointer opacity-80">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/30 flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined !text-[28px]" data-icon="stars">stars</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-h3 text-body-lg text-on-background">Nueva promoción disponible</h3>
+<p class="text-on-surface-variant text-body-md mt-xs">2x1 en Pedicura Spa durante todo el mes de octubre. ¡Reserva ya!</p>
+<span class="text-label-sm font-label-sm text-outline mt-sm block">Hace 1 día</span>
+</div>
+</div>
+<!-- 4. Read: Reminder -->
+<div class="notification-card bg-surface-container-lowest soft-glow p-md rounded-xl flex items-start gap-md cursor-pointer opacity-80">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-outline flex-shrink-0">
+<span class="material-symbols-outlined !text-[28px]" data-icon="notifications">notifications</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-h3 text-body-lg text-on-background">Recordatorio de cita</h3>
+<p class="text-on-surface-variant text-body-md mt-xs">Faltan 24 horas para tu cita. No olvides llegar 10 minutos antes.</p>
+<span class="text-label-sm font-label-sm text-outline mt-sm block">Hace 3 días</span>
+</div>
+</div>
+<!-- 5. Read: Voucher Generated -->
+<div class="notification-card bg-surface-container-lowest soft-glow p-md rounded-xl flex items-start gap-md cursor-pointer opacity-80">
+<div class="w-12 h-12 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined !text-[28px]" data-icon="card_giftcard">card_giftcard</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-h3 text-body-lg text-on-background">Código de canje generado</h3>
+<p class="text-on-surface-variant text-body-md mt-xs">Tu cupón de descuento KRIS2024 ya está listo para ser usado.</p>
+<span class="text-label-sm font-label-sm text-outline mt-sm block">Hace 1 semana</span>
+</div>
+</div>
+</div>
+<!-- Empty State Helper (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-xl text-center" id="empty-state">
+<span class="material-symbols-outlined !text-[80px] text-outline-variant mb-md" data-icon="notifications_off">notifications_off</span>
+<h3 class="font-h3 text-h3 text-on-background">Todo al día</h3>
+<p class="text-on-surface-variant max-w-xs mt-xs">No tienes notificaciones pendientes por el momento.</p>
+</div>
+</div>
+</main>
+<!-- Footer Section -->
+<footer class="bg-surface-container dark:bg-surface-container-highest w-full px-margin-mobile md:px-margin-desktop py-xl flex flex-col md:flex-row justify-between items-center gap-md border-t border-outline-variant/10">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<div class="font-h3 text-h3 text-primary dark:text-primary-fixed-dim">KristalyB&amp;D</div>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant text-center md:text-left max-w-xs">
+                © 2024 KristalyB&amp;D. Todos los derechos reservados. Ciudad de Guatemala.
+            </p>
+</div>
+<div class="flex flex-wrap justify-center gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 focus:underline" href="#">Instagram</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 focus:underline" href="#">WhatsApp</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 focus:underline" href="#">Políticas de Privacidad</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 focus:underline" href="#">Términos</a>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<div class="text-left">
+<p class="font-label-md text-label-md text-on-background">Visítanos</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Zona 10, Ciudad de Guatemala</p>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for filter buttons
+        const filters = document.querySelectorAll('.flex.gap-sm button');
+        filters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filters.forEach(f => f.classList.remove('active-filter', 'bg-surface-container-low', 'text-on-surface-variant'));
+                filters.forEach(f => {
+                    if(f !== btn) {
+                        f.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+                    }
+                });
+                btn.classList.add('active-filter');
+                btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+            });
+        });
+
+        // Click to read notification interaction
+        const notificationCards = document.querySelectorAll('.notification-card');
+        notificationCards.forEach(card => {
+            card.addEventListener('click', function() {
+                if(this.classList.contains('unread')) {
+                    this.classList.remove('unread');
+                    this.classList.add('bg-surface-container-lowest', 'opacity-80');
+                    const indicator = this.querySelector('.bg-primary.rounded-full');
+                    if(indicator) indicator.remove();
+                }
+            });
+        });
+
+        // Mark all as read functionality
+        document.querySelector('button.text-primary.font-label-md').addEventListener('click', () => {
+            document.querySelectorAll('.notification-card.unread').forEach(card => {
+                card.classList.remove('unread');
+                card.classList.add('bg-surface-container-lowest', 'opacity-80');
+                const indicator = card.querySelector('.bg-primary.rounded-full');
+                if(indicator) indicator.remove();
+            });
+        });
+    </script>
+</body></html>

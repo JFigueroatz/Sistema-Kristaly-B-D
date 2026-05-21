@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sistema de Diseño | KristalyB&amp;D</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#dcd9d9",
+                      "secondary": "#795465",
+                      "primary-fixed": "#ecdcff",
+                      "surface": "#fcf9f8",
+                      "on-secondary-container": "#7a5465",
+                      "on-primary-fixed-variant": "#4f3f68",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#eae7e7",
+                      "on-tertiary-fixed": "#350e18",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "on-background": "#1b1c1c",
+                      "tertiary-fixed-dim": "#f8b4c0",
+                      "secondary-fixed": "#ffd8e7",
+                      "primary-container": "#b8a4d4",
+                      "background": "#fcf9f8",
+                      "inverse-on-surface": "#f3f0f0",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#303030",
+                      "surface-container-highest": "#e4e2e1",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#e9bacd",
+                      "on-primary": "#ffffff",
+                      "secondary-container": "#fecde1",
+                      "on-surface": "#1b1c1c",
+                      "on-primary-container": "#493962",
+                      "on-tertiary-fixed-variant": "#693842",
+                      "surface-variant": "#e4e2e1",
+                      "on-primary-fixed": "#23133a",
+                      "tertiary-fixed": "#ffd9df",
+                      "outline": "#7b757e",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#49454d",
+                      "outline-variant": "#cbc4ce",
+                      "primary": "#685681",
+                      "on-secondary": "#ffffff",
+                      "surface-bright": "#fcf9f8",
+                      "on-tertiary-container": "#62323c",
+                      "surface-container-low": "#f6f3f2",
+                      "on-secondary-fixed": "#2e1221",
+                      "tertiary": "#844f5a",
+                      "primary-fixed-dim": "#d3beef",
+                      "on-secondary-fixed-variant": "#5f3c4d",
+                      "inverse-primary": "#d3beef",
+                      "surface-container": "#f0eded",
+                      "tertiary-container": "#dc9ba7",
+                      "surface-tint": "#685681"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "12px",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "48px",
+                      "margin-mobile": "20px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "margin-desktop": "120px",
+                      "sm": "12px",
+                      "base": "8px",
+                      "md": "24px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "h3": ["Playfair Display"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "h1": ["Playfair Display"],
+                      "h2": ["Playfair Display"],
+                      "label-sm": ["Plus Jakarta Sans"],
+                      "h1-mobile": ["Playfair Display"]
+              },
+              "fontSize": {
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "h1-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #B8A4D4 0%, #F4C4D8 100%);
+        }
+        .soft-glow-shadow {
+            box-shadow: 0 10px 30px -10px rgba(184, 164, 212, 0.15);
+        }
+        body {
+            background-color: #fcf9f8; /* Creamy White */
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface-bright shadow-sm fixed top-0 w-full z-50">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-base max-w-full mx-auto">
+<div class="font-h2 text-h2 text-primary">KristalyB&amp;D</div>
+<div class="hidden md:flex gap-md items-center">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Servicios</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Citas</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Galería</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md" href="#">Nosotros</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-primary p-xs hover:bg-primary-container/20 rounded-full transition-colors">favorite</button>
+<button class="material-symbols-outlined text-primary p-xs hover:bg-primary-container/20 rounded-full transition-colors">notifications</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container ml-sm">
+<img alt="Avatar de usuario" data-alt="A professional close-up portrait of a woman with radiant skin and minimalist jewelry, reflecting a high-end beauty and wellness aesthetic. The lighting is soft and warm, casting gentle shadows that emphasize her serene expression. The background is a blurred, neutral creamy white, consistent with a luxury spa or salon environment. The overall mood is sophisticated, clean, and welcoming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa2xqgaVY96pRrgKrniid-MDgyGVzd_lzY0uniih52WDTzKXgD2df7ussDvkw_paKI5Ix3ZaVfOpEYVoxLQ-zdZAP8IbzNUZJWrzGGdGZq0kSeNQxf-9bcoYyTaAKw6e5hNneXYEf02LnC7I9pvQut09xQtjTY4-eH9N5CAHpuq-WEy3gSX_6GhpMQ1t8KUd1n-r7GPUrHd_EIOE8MXBmD1eHRDPQbqZjIerI8_j_wg3Q29d_H2RPqiLVLIlOf6rnY8kQl--2NGIA"/>
+</div>
+</div>
+</nav>
+</header>
+<main class="pt-32 pb-xl px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto">
+<!-- Welcome Header -->
+<section class="mb-xl text-center">
+<h1 class="font-h1 text-h1-mobile md:text-h1 text-primary mb-base">Sistema de Diseño KristalyB&amp;D</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                Una guía visual detallada de nuestra identidad de marca, fusionando elegancia natural y profesionalismo.
+            </p>
+</section>
+<!-- Colors Section -->
+<section class="mb-xl">
+<h2 class="font-h2 text-h2 text-primary mb-lg border-b border-outline-variant pb-base">Paleta de Colores</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-md">
+<!-- Primary -->
+<div class="flex flex-col gap-sm">
+<div class="h-32 w-full rounded-lg bg-[#B8A4D4] shadow-sm"></div>
+<div>
+<p class="font-label-md text-label-md">Primario</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">#B8A4D4</p>
+</div>
+</div>
+<!-- Secondary -->
+<div class="flex flex-col gap-sm">
+<div class="h-32 w-full rounded-lg bg-[#F4C4D8] shadow-sm"></div>
+<div>
+<p class="font-label-md text-label-md">Secundario</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">#F4C4D8</p>
+</div>
+</div>
+<!-- Accent -->
+<div class="flex flex-col gap-sm">
+<div class="h-32 w-full rounded-lg bg-[#F8B4C0] shadow-sm"></div>
+<div>
+<p class="font-label-md text-label-md">Acento</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">#F8B4C0</p>
+</div>
+</div>
+<!-- Background -->
+<div class="flex flex-col gap-sm">
+<div class="h-32 w-full rounded-lg bg-[#fcf9f8] border border-outline-variant shadow-sm"></div>
+<div>
+<p class="font-label-md text-label-md">Fondo</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">#FCF9F8</p>
+</div>
+</div>
+<!-- Success -->
+<div class="flex flex-col gap-sm">
+<div class="h-32 w-full rounded-lg bg-[#dcfce7] border border-success/20 shadow-sm flex items-center justify-center">
+<span class="text-green-800 font-bold">Éxito</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Éxito</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">#DCFCE7</p>
+</div>
+</div>
+<!-- Warning -->
+<div class="flex flex-col gap-sm">
+<div class="h-32 w-full rounded-lg bg-[#fef9c3] border border-yellow/20 shadow-sm flex items-center justify-center">
+<span class="text-orange-800 font-bold">Aviso</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Advertencia</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">#FEF9C3</p>
+</div>
+</div>
+<!-- Error -->
+<div class="flex flex-col gap-sm">
+<div class="h-32 w-full rounded-lg bg-error-container shadow-sm flex items-center justify-center">
+<span class="text-on-error-container font-bold">Error</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Error</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">#FFDAD6</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Typography Section -->
+<section class="mb-xl bg-white p-lg rounded-lg soft-glow-shadow">
+<h2 class="font-h2 text-h2 text-primary mb-lg border-b border-outline-variant pb-base">Tipografía</h2>
+<div class="flex flex-col gap-lg">
+<div class="grid md:grid-cols-3 gap-md items-center">
+<div class="md:col-span-1">
+<p class="font-label-md text-label-md text-primary">Nivel 1 (H1)</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Playfair Display / Bold / 48px</p>
+</div>
+<div class="md:col-span-2">
+<h1 class="font-h1 text-h1">Título Principal Kristaly</h1>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-md items-center">
+<div class="md:col-span-1">
+<p class="font-label-md text-label-md text-primary">Nivel 2 (H2)</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Playfair Display / Semi-Bold / 32px</p>
+</div>
+<div class="md:col-span-2">
+<h2 class="font-h2 text-h2 text-primary">Subtítulo de Sección</h2>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-md items-center">
+<div class="md:col-span-1">
+<p class="font-label-md text-label-md text-primary">Nivel 3 (H3)</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Playfair Display / Semi-Bold / 24px</p>
+</div>
+<div class="md:col-span-2">
+<h3 class="font-h3 text-h3">Encabezado de Tarjeta</h3>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-md items-start">
+<div class="md:col-span-1">
+<p class="font-label-md text-label-md text-primary">Cuerpo y Etiquetas</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Plus Jakarta Sans / Medium-Regular / 14-18px</p>
+</div>
+<div class="md:col-span-2 space-y-md">
+<p class="font-body-lg text-body-lg">Este es el texto del cuerpo principal. Está diseñado para ser altamente legible y profesional, con un espaciado generoso para una experiencia de lectura relajada.</p>
+<div class="flex gap-md">
+<span class="font-label-md text-label-md bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full">ETIQUETA MD</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest px-sm py-xs rounded-full">ETIQUETA SM</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Components Grid -->
+<div class="grid lg:grid-cols-2 gap-xl mb-xl">
+<!-- Interaction Components -->
+<section>
+<h2 class="font-h2 text-h2 text-primary mb-lg border-b border-outline-variant pb-base">Interacción</h2>
+<div class="space-y-md p-md bg-white rounded-lg soft-glow-shadow">
+<div class="flex flex-wrap items-center gap-md">
+<div class="space-y-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Botón Primario</p>
+<button class="btn-primary-gradient text-white px-lg py-sm rounded-full font-label-md text-label-md transition-all hover:scale-[1.02] active:scale-95 shadow-md">RESERVAR AHORA</button>
+</div>
+<div class="space-y-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Estado Hover (Simulado)</p>
+<button class="btn-primary-gradient text-white px-lg py-sm rounded-full font-label-md text-label-md scale-[1.02] shadow-lg ring-2 ring-primary-container/30">RESERVAR AHORA</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-md pt-md">
+<div class="space-y-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Botón Secundario</p>
+<button class="border-[1.5px] border-primary text-primary px-lg py-sm rounded-full font-label-md text-label-md hover:bg-primary-fixed transition-all">VER MÁS</button>
+</div>
+<div class="space-y-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Estado Hover (Simulado)</p>
+<button class="border-[1.5px] border-primary bg-primary-fixed text-primary px-lg py-sm rounded-full font-label-md text-label-md">VER MÁS</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Forms -->
+<section>
+<h2 class="font-h2 text-h2 text-primary mb-lg border-b border-outline-variant pb-base">Formularios</h2>
+<div class="p-md bg-white rounded-lg soft-glow-shadow h-full">
+<div class="flex flex-col gap-md max-w-sm">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface block" for="service-name">Nombre del Servicio</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary-container focus:border-primary outline-none transition-all font-body-md" id="service-name" placeholder="Ej: Manicura Rusa Premium" type="text"/>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Indique el nombre exacto del tratamiento.</p>
+</div>
+<div class="space-y-xs opacity-60">
+<label class="font-label-md text-label-md text-on-surface block">Seleccionar Especialista</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-md py-sm font-body-md outline-none">
+<option>Elegir técnica...</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Cards & Badges Section -->
+<section class="mb-xl">
+<h2 class="font-h2 text-h2 text-primary mb-lg border-b border-outline-variant pb-base">Tarjetas y Badges de Estado</h2>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Card 1: Pendiente -->
+<div class="bg-white p-md rounded-lg soft-glow-shadow flex flex-col gap-sm relative overflow-hidden group">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm bg-[#FEF9C3] text-orange-800 px-sm py-1 rounded-full uppercase tracking-wider">Pendiente</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<div class="mt-base">
+<h3 class="font-h3 text-h3 mb-xs">Cita #4502</h3>
+<p class="font-body-md text-on-surface-variant">Manicura Gel &amp; Diseño</p>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mt-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="font-label-sm">12 Oct, 10:30 AM</span>
+</div>
+</div>
+<!-- Card 2: Confirmada -->
+<div class="bg-white p-md rounded-lg soft-glow-shadow flex flex-col gap-sm relative overflow-hidden group">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm bg-secondary-container text-primary px-sm py-1 rounded-full uppercase tracking-wider">Confirmada</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<div class="mt-base">
+<h3 class="font-h3 text-h3 mb-xs">Cita #4501</h3>
+<p class="font-body-md text-on-surface-variant">Pedicura Spa Rejuvenecedora</p>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mt-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="font-label-sm">11 Oct, 03:00 PM</span>
+</div>
+</div>
+<!-- Card 3: Completada -->
+<div class="bg-white p-md rounded-lg soft-glow-shadow flex flex-col gap-sm relative overflow-hidden group border-l-4 border-green-500/20">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm bg-green-100 text-green-800 px-sm py-1 rounded-full uppercase tracking-wider">Completada</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">more_vert</span>
+</div>
+<div class="mt-base">
+<h3 class="font-h3 text-h3 mb-xs">Cita #4498</h3>
+<p class="font-body-md text-on-surface-variant">Baño de Acrílico</p>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mt-sm">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="font-label-sm text-green-700">Servicio Finalizado</span>
+</div>
+</div>
+<!-- Card 4: Cancelada -->
+<div class="bg-white p-md rounded-lg soft-glow-shadow flex flex-col gap-sm relative overflow-hidden group grayscale opacity-80">
+<div class="flex justify-between items-start">
+<span class="font-label-sm text-label-sm bg-error-container text-on-error-container px-sm py-1 rounded-full uppercase tracking-wider">Cancelada</span>
+<span class="material-symbols-outlined text-outline-variant">more_vert</span>
+</div>
+<div class="mt-base">
+<h3 class="font-h3 text-h3 mb-xs">Cita #4495</h3>
+<p class="font-body-md text-on-surface-variant">Esmaltado Permanente</p>
+</div>
+<div class="flex items-center gap-xs text-on-error-container mt-sm">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span class="font-label-sm">Anulada por el cliente</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Iconography Section -->
+<section class="mb-xl">
+<h2 class="font-h2 text-h2 text-primary mb-lg border-b border-outline-variant pb-base">Iconografía Line-Art</h2>
+<div class="bg-white p-lg rounded-lg soft-glow-shadow grid grid-cols-4 md:grid-cols-6 lg:grid-cols-10 gap-lg justify-items-center">
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-[32px] text-primary">content_cut</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">tijeras</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-[32px] text-primary">brush</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">esmalte</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-[32px] text-primary">calendar_month</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">calendario</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-[32px] text-primary">person</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">usuario</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-[32px] text-primary">favorite</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">corazón</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-[32px] text-primary">spa</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">relax</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-[32px] text-primary">store</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">tienda</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-[32px] text-primary">local_mall</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">compras</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-[32px] text-primary">photo_camera</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">galería</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<span class="material-symbols-outlined text-[32px] text-primary">map</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">ubicación</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container w-full px-margin-mobile md:px-margin-desktop py-xl flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col items-center md:items-start gap-sm">
+<div class="font-h3 text-h3 text-primary">KristalyB&amp;D</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-center md:text-left max-w-xs">
+                © 2024 KristalyB&amp;D. Todos los derechos reservados. Ciudad de Guatemala.
+            </p>
+</div>
+<div class="flex flex-col md:flex-row gap-lg items-center">
+<div class="flex gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-sm text-label-sm" href="#">Instagram</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-sm text-label-sm" href="#">WhatsApp</a>
+</div>
+<div class="flex gap-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-sm text-label-sm" href="#">Políticas de Privacidad</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-sm text-label-sm" href="#">Términos</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Simple Fade-in effect on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700', 'ease-out');
+            observer.observe(section);
+        });
+    </script>
+</body></html>

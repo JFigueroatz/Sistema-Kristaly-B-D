@@ -1,0 +1,263 @@
+================================================================================
+   IMPLEMENTACIÓN DE INTELIGENCIA ARTIFICIAL EN SISTEMA KRISTALY B&D
+   Curso: Administración de Tecnologías de Información — UMG 9no Semestre
+================================================================================
+
+
+1. DESCRIPCIÓN GENERAL
+──────────────────────
+El sistema Kristaly B&D incorpora un módulo de Inteligencia Artificial para
+generar recomendaciones de servicios personalizadas para cada clienta del salón
+de belleza. La IA analiza el historial de visitas real de cada usuaria y sugiere
+servicios adaptados a sus preferencias y hábitos de consumo.
+
+La tecnología utilizada es Google Gemini 2.5 Flash, un modelo de lenguaje
+grande (LLM) de última generación, accedido mediante la API oficial de Google
+(Google AI Studio) a través del SDK @google/generative-ai versión 0.24.1.
+
+
+2. TECNOLOGÍA UTILIZADA
+───────────────────────
+Componente              | Detalle
+------------------------|--------------------------------------------------
+Modelo de IA            | Google Gemini 2.5 Flash
+Proveedor               | Google AI Studio (aistudio.google.com)
+SDK                     | @google/generative-ai v0.24.1 (Node.js)
+Costo                   | Gratuito (tier gratuito de Google AI Studio)
+Límite gratuito         | 500,000 tokens/día, 15 solicitudes/minuto
+Tipo de IA              | LLM — Large Language Model (Modelo de Lenguaje Grande)
+Idioma de respuesta     | Español (definido en el prompt)
+
+
+3. ARQUITECTURA DE LA IMPLEMENTACIÓN
+─────────────────────────────────────
+La implementación sigue una arquitectura de 3 capas:
+
+  [ CLIENTE (Navegador) ]
+          │
+          │  HTTP POST /api/cliente/recomendaciones
+          ▼
+  [ BACKEND (Node.js + Express) ]
+          │
+          ├─ Consulta base de datos PostgreSQL (Prisma ORM)
+          │      • Historial de visitas de la clienta
+          │      • Servicios activos del salón
+          │      • Puntos acumulados de la clienta
+          │
+          ├─ Construye el PROMPT con esos datos reales
+          │
+          ├─ Llama a Google Gemini API (internet)
+          │
+          ├─ Recibe texto generado por la IA
+          │
+          └─ Guarda la recomendación en BD y la devuelve al frontend
+
+  [ BASE DE DATOS PostgreSQL ]
+          Tabla: recomendaciones_ia
+          • Almacena cada recomendación generada
+          • Permite consultar el historial de recomendaciones anteriores
+
+
+4. ARCHIVOS INVOLUCRADOS
+────────────────────────
+Backend:
+  • backend/src/controllers/recomendaciones.controller.js
+      → Lógica principal: consulta BD, construye prompt, llama a Gemini,
+        guarda resultado.
+
+  • backend/src/routes/cliente.routes.js
+      → Expone los endpoints:
+          POST /api/cliente/recomendaciones  — genera nueva recomendación
+          GET  /api/cliente/recomendaciones  — consulta historial
+
+  • backend/.env
+      → Almacena la clave secreta: GEMINI_API_KEY=AIzaSy...
+
+  • backend/prisma/schema.prisma
+      → Modelo RecomendacionIA en la base de datos:
+          id, clienta_id, contenido, servicios_sugeridos, created_at
+
+Frontend:
+  • frontend/src/pages/cliente/Recomendaciones.jsx
+      → Interfaz visual: botón generar, spinner de carga,
+        resultado formateado, historial de recomendaciones anteriores.
+
+
+5. FLUJO PASO A PASO
+─────────────────────
+
+PASO 1 — La clienta presiona "Generar recomendaciones" en el navegador
+  • El frontend hace: POST http://localhost:3001/api/cliente/recomendaciones
+  • El token JWT se envía en el header Authorization para identificar a la usuaria
+
+PASO 2 — El backend identifica a la clienta
+  • El middleware de autenticación (auth.js) decodifica el JWT
+  • Extrae el ID de la clienta (ej. id = 2 para Andrea)
+
+PASO 3 — Consulta paralela a la base de datos (3 queries simultáneas)
+  • Query 1: Datos de la clienta
+      → nombre: "Andrea López", puntos: 120
+
+  • Query 2: Últimas 10 visitas con detalle de servicios
+      → Ejemplo de resultado:
+          Visita 1: 15/01/2026 — Manicure clásica, Pedicure clásica — Q165
+          Visita 2: 28/01/2026 — Manicure clásica — Q75
+
+  • Query 3: Todos los servicios activos del salón
+      → Manicure clásica, Pedicure clásica, Uñas acrílicas,
+         Uñas de gel, Nail art, Spa de manos
+
+PASO 4 — Construcción del PROMPT
+  El prompt es el texto de instrucción que se le envía a la IA.
+  Se construye dinámicamente insertando los datos reales de la clienta:
+
+  ┌─────────────────────────────────────────────────────────────┐
+  │ "Eres una asesora de belleza experta del salón Kristaly B&D │
+  │ en Guatemala. Analiza el historial de la clienta y dale     │
+  │ recomendaciones personalizadas y cálidas.                   │
+  │                                                             │
+  │ Clienta: Andrea López                                       │
+  │ Puntos acumulados: 120                                      │
+  │                                                             │
+  │ Historial de visitas (últimas 2):                           │
+  │ - 15/01/2026: Manicure clásica, Pedicure clásica (Q165)    │
+  │ - 28/01/2026: Manicure clásica (Q75)                        │
+  │                                                             │
+  │ Servicios disponibles en el salón:                          │
+  │ - Manicure clásica: Q75 | 45 min                           │
+  │ - Uñas de gel: Q175 | 75 min                               │
+  │ - Spa de manos: Q120 | 60 min                              │
+  │ ...                                                         │
+  │                                                             │
+  │ Responde en español, máximo 280 palabras, tono amigable." │
+  └─────────────────────────────────────────────────────────────┘
+
+PASO 5 — Llamada a la API de Google Gemini
+  • El SDK envía el prompt a:
+    https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+  • Google procesa el prompt con el modelo Gemini 2.5 Flash
+  • El modelo devuelve texto generado en español (~200-280 palabras)
+  • Tiempo de respuesta: aproximadamente 3-8 segundos
+
+PASO 6 — Procesamiento de la respuesta
+  • Se extrae el texto de la respuesta
+  • Se detectan automáticamente qué servicios del catálogo fueron mencionados
+    (comparando el texto con los nombres de servicios, case-insensitive)
+  • Ejemplo: si la IA menciona "Uñas de gel" y "Spa de manos" en su respuesta,
+    servicios_sugeridos = "Uñas de gel, Spa de manos"
+
+PASO 7 — Guardado en base de datos
+  • Se crea un registro en la tabla recomendaciones_ia:
+      clienta_id: 2
+      contenido: "¡Hola Andrea! Veo que eres una clienta súper leal..."
+      servicios_sugeridos: "Uñas de gel, Spa de manos"
+      created_at: 2026-05-20T16:33:50Z
+
+PASO 8 — Respuesta al frontend
+  • Se devuelve la recomendación recién generada + historial de las últimas 5
+  • El frontend muestra el texto formateado con estilos visuales del sistema
+
+
+6. MECANISMO DE PERSONALIZACIÓN
+─────────────────────────────────
+La personalización proviene 100% de los datos reales de la clienta:
+
+  • SERVICIOS PREFERIDOS: si Andrea siempre pide manicure, la IA lo detecta
+    y hace referencia directa a esa preferencia.
+
+  • FRECUENCIA: si una clienta visita cada semana vs. cada 3 meses, la IA
+    ajusta el tono (fidelidad vs. invitar a volver más seguido).
+
+  • PUNTOS: la IA menciona los puntos acumulados para incentivar el canje
+    de beneficios.
+
+  • SERVICIOS NO PROBADOS: al tener el catálogo completo, la IA puede
+    sugerir servicios que la clienta aún no ha solicitado, ampliando
+    su consumo de manera natural.
+
+  • Si la clienta NO tiene visitas registradas: el sistema devuelve un
+    mensaje estático invitándola a agendar su primera cita
+    (sin llamar a la API de Gemini para no gastar cuota).
+
+
+7. MANEJO DE ERRORES Y REINTENTOS
+───────────────────────────────────
+Se implementó lógica de reintentos para garantizar la disponibilidad:
+
+  Intento 1 → Si falla con error 503 (alta demanda del servidor de Google)
+                 → Espera 3 segundos
+  Intento 2 → Si falla nuevamente con 503
+                 → Espera 6 segundos
+  Intento 3 → Si falla una tercera vez
+                 → Devuelve al usuario: "El servicio de IA está con alta
+                   demanda. Intenta de nuevo en unos segundos."
+
+  Error 429 (cuota excedida) → Mensaje específico al usuario
+  Error 500 (sin API key)    → Mensaje indicando configuración faltante
+
+
+8. SEGURIDAD
+─────────────
+  • La API Key de Gemini NUNCA se expone al frontend ni al navegador.
+    Solo existe en el archivo .env del servidor (backend).
+
+  • El endpoint requiere autenticación JWT — una persona no registrada
+    no puede generar recomendaciones.
+
+  • Cada clienta solo accede a sus propias recomendaciones gracias al
+    middleware de autenticación que vincula el token con el ID de usuario.
+
+
+9. PERSISTENCIA DE RECOMENDACIONES
+────────────────────────────────────
+Cada recomendación generada queda guardada en la base de datos. Esto permite:
+
+  • Ver el historial de recomendaciones anteriores (hasta 10)
+  • No perder la información si la clienta cierra el navegador
+  • En el futuro: analizar tendencias de recomendaciones por clienta
+
+
+10. EJEMPLO REAL DE RESPUESTA GENERADA POR GEMINI
+───────────────────────────────────────────────────
+Input (prompt enviado): datos de Andrea — 2 visitas (Manicure + Pedicure)
+
+Output (texto generado por Gemini 2.5 Flash):
+
+  "¡Hola, Andrea! Qué gusto saludarte desde Kristaly B&D. Me puse a revisar
+  tu historial con nosotros y veo que eres una clienta súper leal, siempre
+  cuidando tus manos y pies a la perfección con nuestra Manicure y Pedicure
+  Clásica. Nos encanta tenerte aquí.
+
+  ¡Y qué bien que tienes 120 puntos acumulados! Eso significa que muy pronto
+  podrás canjearlos por algún beneficio especial.
+
+  Ya que disfrutas tanto de tus manicures clásicas, ¿qué tal si pruebas
+  nuestras Uñas de gel? Te ofrecen un esmalte duradero con brillo espectacular
+  que durará mucho más tiempo impecable. Otra idea es consentirte con un
+  Spa de Manos — exfoliación, hidratación profunda y masaje relajante.
+
+  Para el cuidado en casa, te recomiendo usar aceite para cutículas
+  diariamente. Mantiene tus uñas hidratadas y tu manicura luce fresca
+  por más tiempo. ¡Esperamos verte pronto!"
+
+
+11. RESUMEN TÉCNICO
+────────────────────
+  Patrón de diseño: API Gateway (el backend actúa como intermediario
+                    entre el frontend y la API externa de Google)
+
+  Tipo de IA:       Generativa — produce texto nuevo a partir de un contexto
+
+  Integración:      Síncrona (el usuario espera la respuesta en tiempo real)
+
+  Modelo:           Gemini 2.5 Flash — optimizado para velocidad y bajo costo,
+                    con soporte para 1,000,000 tokens de contexto
+
+  Diferenciador:    No es una respuesta pregenerada ni un chatbot genérico.
+                    Cada recomendación es única porque el prompt cambia
+                    con los datos reales de cada clienta en cada momento.
+
+================================================================================
+   Documento generado para el Proyecto Final — Sistema KristalyB&D
+   UMG 9no Semestre — Administración de Tecnologías de Información — 2026
+================================================================================

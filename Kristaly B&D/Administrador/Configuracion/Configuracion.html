@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configuración | KristalyB&amp;D</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#62323c",
+                    "on-primary-fixed-variant": "#4f3f68",
+                    "tertiary-fixed": "#ffd9df",
+                    "secondary-container": "#fecde1",
+                    "surface-container-highest": "#e4e2e1",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e4e2e1",
+                    "on-surface-variant": "#49454d",
+                    "primary-fixed-dim": "#d3beef",
+                    "on-background": "#1b1c1c",
+                    "secondary-fixed": "#ffd8e7",
+                    "on-secondary-container": "#7a5465",
+                    "on-primary-container": "#493962",
+                    "background": "#fcf9f8",
+                    "surface-dim": "#dcd9d9",
+                    "surface": "#fcf9f8",
+                    "secondary": "#795465",
+                    "inverse-surface": "#303030",
+                    "on-secondary-fixed-variant": "#5f3c4d",
+                    "surface-bright": "#fcf9f8",
+                    "inverse-on-surface": "#f3f0f0",
+                    "inverse-primary": "#d3beef",
+                    "on-tertiary-fixed-variant": "#693842",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#2e1221",
+                    "surface-tint": "#685681",
+                    "surface-container": "#f0eded",
+                    "outline": "#7b757e",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#cbc4ce",
+                    "on-tertiary-fixed": "#350e18",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#23133a",
+                    "tertiary-fixed-dim": "#f8b4c0",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#e9bacd",
+                    "tertiary-container": "#dc9ba7",
+                    "surface-container-low": "#f6f3f2",
+                    "primary-fixed": "#ecdcff",
+                    "primary-container": "#b8a4d4",
+                    "primary": "#685681",
+                    "surface-container-high": "#eae7e7",
+                    "on-surface": "#1b1c1c",
+                    "tertiary": "#844f5a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "lg": "48px",
+                    "margin-desktop": "120px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "h3": ["Playfair Display"],
+                    "h2": ["Playfair Display"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "h1-mobile": ["Playfair Display"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "h1": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "h1-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .soft-glow {
+            box-shadow: 0 10px 30px -10px rgba(184, 164, 212, 0.15);
+        }
+        .custom-toggle:checked {
+            background-color: #685681;
+        }
+        .custom-checkbox:checked {
+            background-color: #685681;
+            border-color: #685681;
+        }
+        .active-tab-indicator {
+            height: 2px;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            background-color: #685681;
+        }
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #B8A4D4 0%, #F4C4D8 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim shadow-sm z-50">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-full">
+<div class="font-h3 text-h3 text-primary dark:text-primary-fixed-dim tracking-tight">KristalyB&amp;D</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Dashboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Citas</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Clientas</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Servicios</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Beneficios</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Insights</a>
+</nav>
+<div class="flex items-center gap-base">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">workspace_premium</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center border-2 border-primary-container overflow-hidden">
+<img alt="Admin profile with crown" class="w-full h-full object-cover" data-alt="A professional headshot of a sophisticated woman with a warm smile, styled in a minimalist and high-end beauty salon environment. The lighting is soft and airy, emphasizing clean skin and elegant jewelry. The background features subtle textures of creamy marble and soft pastel hues of lavender and pink, aligning with the brand identity of KristalyB&amp;D." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJj2rT8f19LnbQpFuNgQHrDQ--yN3erpCBOjxPVf3WrPuSS1eFKEuQwaw-ye0MILYIJtNfbrOmUYv8CmxDaj7Df2hx9QHP5LzqK7NBye4CacUuI225DNmT-6DwJzBWY3GGWMMOxI3wRZ7OzOQgtLFUmcPosJUNUyO1Jg78QuBkC0QfzFWz7gcdkQOAfrFjgggywVZWbNoMc0p4V_cEIpvO4omgpgYrHEtEr5xGHx5Xvug9E4S9iEEF7OB6_5LiDebb58yJWu3hJRc"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-lg">
+<!-- Header Section -->
+<div class="mb-lg">
+<h1 class="font-h2 text-h2 text-on-background">Configuración</h1>
+<p class="font-body-lg text-on-surface-variant mt-1">Ajusta los parámetros del sistema</p>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex border-b border-outline-variant mb-md overflow-x-auto whitespace-nowrap">
+<button class="tab-btn px-md py-4 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all relative" onclick="switchTab('general')">
+                General
+            </button>
+<button class="tab-btn px-md py-4 font-label-md text-label-md text-primary font-bold relative active" onclick="switchTab('horarios')">
+                Horarios
+                <span class="absolute active-tab-indicator"></span>
+</button>
+<button class="tab-btn px-md py-4 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all relative" onclick="switchTab('puntos')">
+                Sistema de Puntos
+            </button>
+<button class="tab-btn px-md py-4 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all relative" onclick="switchTab('cuenta')">
+                Cuenta
+            </button>
+</div>
+<!-- Tab Content: Horarios (Active) -->
+<div class="tab-content grid grid-cols-1 lg:grid-cols-12 gap-md" id="tab-horarios">
+<!-- Block 1: Bloques Horarios -->
+<section class="lg:col-span-7 flex flex-col gap-md">
+<div class="bg-surface-container-lowest p-md rounded-xl soft-glow border border-outline-variant/30">
+<div class="flex items-center gap-base mb-md">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<h2 class="font-h3 text-h3 text-on-surface">Bloques Horarios</h2>
+</div>
+<div class="space-y-4">
+<!-- Time Block Item -->
+<div class="flex items-center justify-between p-4 bg-background rounded-lg border border-outline-variant/20 hover:border-primary-container transition-colors group">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">wb_twilight</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Turno Mañana I</p>
+<p class="text-sm text-on-surface-variant">08:00 AM - 10:00 AM</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- More Blocks -->
+<div class="flex items-center justify-between p-4 bg-background rounded-lg border border-outline-variant/20 hover:border-primary-container transition-colors group">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">sunny</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Turno Mañana II</p>
+<p class="text-sm text-on-surface-variant">10:30 AM - 12:30 PM</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-background rounded-lg border border-outline-variant/20 hover:border-primary-container transition-colors group">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Turno Tarde I</p>
+<p class="text-sm text-on-surface-variant">01:30 PM - 03:30 PM</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-background rounded-lg border border-outline-variant/20 hover:border-primary-container transition-colors group">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">wb_sunny</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Turno Tarde II</p>
+<p class="text-sm text-on-surface-variant">04:00 PM - 06:00 PM</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-background rounded-lg border border-outline-variant/20 hover:border-primary-container transition-colors group">
+<div class="flex items-center gap-md">
+<div class="bg-primary-container/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">nightlight</span>
+</div>
+<div>
+<p class="font-label-md text-on-surface">Cierre Especial</p>
+<p class="text-sm text-on-surface-variant">06:00 PM - 08:00 PM</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Block 2: Días de Atención -->
+<section class="lg:col-span-5 flex flex-col gap-md">
+<div class="bg-surface-container-lowest p-md rounded-xl soft-glow border border-outline-variant/30">
+<div class="flex items-center gap-base mb-md">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+<h2 class="font-h3 text-h3 text-on-surface">Días de Atención</h2>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<label class="flex items-center gap-base p-3 bg-background rounded-lg cursor-pointer">
+<input checked="" class="form-checkbox h-5 w-5 text-primary focus:ring-primary-container rounded-sm border-outline-variant custom-checkbox" type="checkbox"/>
+<span class="text-on-surface">Lunes</span>
+</label>
+<label class="flex items-center gap-base p-3 bg-background rounded-lg cursor-pointer">
+<input checked="" class="form-checkbox h-5 w-5 text-primary focus:ring-primary-container rounded-sm border-outline-variant custom-checkbox" type="checkbox"/>
+<span class="text-on-surface">Martes</span>
+</label>
+<label class="flex items-center gap-base p-3 bg-background rounded-lg cursor-pointer">
+<input checked="" class="form-checkbox h-5 w-5 text-primary focus:ring-primary-container rounded-sm border-outline-variant custom-checkbox" type="checkbox"/>
+<span class="text-on-surface">Miércoles</span>
+</label>
+<label class="flex items-center gap-base p-3 bg-background rounded-lg cursor-pointer">
+<input checked="" class="form-checkbox h-5 w-5 text-primary focus:ring-primary-container rounded-sm border-outline-variant custom-checkbox" type="checkbox"/>
+<span class="text-on-surface">Jueves</span>
+</label>
+<label class="flex items-center gap-base p-3 bg-background rounded-lg cursor-pointer">
+<input checked="" class="form-checkbox h-5 w-5 text-primary focus:ring-primary-container rounded-sm border-outline-variant custom-checkbox" type="checkbox"/>
+<span class="text-on-surface">Viernes</span>
+</label>
+<label class="flex items-center gap-base p-3 bg-background rounded-lg cursor-pointer">
+<input checked="" class="form-checkbox h-5 w-5 text-primary focus:ring-primary-container rounded-sm border-outline-variant custom-checkbox" type="checkbox"/>
+<span class="text-on-surface">Sábado</span>
+</label>
+<label class="flex items-center gap-base p-3 bg-background rounded-lg cursor-pointer opacity-50">
+<input class="form-checkbox h-5 w-5 text-primary focus:ring-primary-container rounded-sm border-outline-variant custom-checkbox" type="checkbox"/>
+<span class="text-on-surface">Domingo</span>
+</label>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl soft-glow border border-outline-variant/30">
+<div class="flex items-center gap-base mb-md">
+<span class="material-symbols-outlined text-primary">event_busy</span>
+<h2 class="font-h3 text-h3 text-on-surface">Días Cerrados</h2>
+</div>
+<ul class="space-y-2 mb-md">
+<li class="flex justify-between items-center p-3 bg-error-container/10 border border-error/10 rounded-lg">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-error text-sm">block</span>
+<span class="text-on-surface font-label-md">24 Dic - Navidad</span>
+</div>
+<button class="text-error hover:bg-error/10 p-1 rounded transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</li>
+<li class="flex justify-between items-center p-3 bg-error-container/10 border border-error/10 rounded-lg">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-error text-sm">block</span>
+<span class="text-on-surface font-label-md">01 Ene - Año Nuevo</span>
+</div>
+<button class="text-error hover:bg-error/10 p-1 rounded transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</li>
+</ul>
+<button class="w-full flex items-center justify-center gap-base py-3 border-2 border-dashed border-outline-variant rounded-lg text-on-surface-variant hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>Agregar fecha</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Placeholder Sections for other tabs (Hidden by default for this view) -->
+<div class="tab-content hidden space-y-md" id="tab-puntos">
+<div class="bg-surface-container-lowest p-md rounded-xl soft-glow border border-outline-variant/30 max-w-2xl mx-auto">
+<div class="flex items-center gap-base mb-md">
+<span class="material-symbols-outlined text-primary">loyalty</span>
+<h2 class="font-h3 text-h3 text-on-surface">Sistema de Puntos</h2>
+</div>
+<div class="space-y-md">
+<div>
+<label class="block text-label-md text-on-surface mb-2">Conversión de Puntos</label>
+<div class="flex items-center gap-base">
+<span class="text-on-surface-variant">Q10.00 de consumo =</span>
+<div class="relative flex-1 max-w-[120px]">
+<input class="w-full pl-3 pr-10 py-2 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="number" value="1"/>
+<span class="absolute right-3 top-2.5 text-on-surface-variant text-sm">punto</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block text-label-md text-on-surface mb-2">Vigencia de Códigos</label>
+<select class="w-full p-2 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option>30 días</option>
+<option selected="">60 días</option>
+<option>90 días</option>
+</select>
+</div>
+<div class="flex items-center justify-between p-4 bg-background rounded-lg">
+<div>
+<p class="font-label-md text-on-surface">Caducidad Automática</p>
+<p class="text-sm text-on-surface-variant">Los puntos expiran al finalizar el periodo fiscal</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="tab-content hidden space-y-md" id="tab-cuenta">
+<div class="bg-surface-container-lowest p-md rounded-xl soft-glow border border-outline-variant/30 max-w-2xl mx-auto">
+<div class="flex items-center gap-base mb-md">
+<span class="material-symbols-outlined text-primary">storefront</span>
+<h2 class="font-h3 text-h3 text-on-surface">Datos del Negocio</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="block text-label-md text-on-surface mb-2">Nombre Comercial</label>
+<input class="w-full p-2 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="Kristaly Beauty &amp; Design"/>
+</div>
+<div>
+<label class="block text-label-md text-on-surface mb-2">Teléfono de Contacto</label>
+<input class="w-full p-2 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="+502 4567 8901"/>
+</div>
+<div class="md:col-span-2">
+<label class="block text-label-md text-on-surface mb-2">Correo Electrónico</label>
+<input class="w-full p-2 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="email" value="admin@kristalybd.com"/>
+</div>
+<div class="md:col-span-2">
+<label class="block text-label-md text-on-surface mb-2">Dirección</label>
+<input class="w-full p-2 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none" type="text" value="Km 15 Carr. a El Salvador, Plaza Fontabella, Ciudad de Guatemala"/>
+</div>
+</div>
+<div class="mt-xl pt-md border-t border-outline-variant">
+<div class="flex items-center gap-base mb-md">
+<span class="material-symbols-outlined text-primary">lock</span>
+<h2 class="font-h3 text-h3 text-on-surface">Cambiar Contraseña</h2>
+</div>
+<div class="space-y-4">
+<input class="w-full p-2 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Contraseña actual" type="password"/>
+<input class="w-full p-2 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Nueva contraseña" type="password"/>
+<button class="px-md py-2 bg-gradient-primary text-white rounded-full font-label-md hover:scale-102 transition-transform shadow-md">Actualizar Contraseña</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Global Save FAB -->
+<div class="fixed bottom-lg right-lg">
+<button class="bg-gradient-primary text-white px-xl py-4 rounded-full font-label-md shadow-lg flex items-center gap-base hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+                Guardar Cambios
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container dark:bg-surface-container-high">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-lg w-full">
+<div class="font-h3 text-h3 text-primary dark:text-primary-fixed-dim mb-4 md:mb-0">KristalyB&amp;D</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant text-center mb-4 md:mb-0">
+                © 2024 KristalyB&amp;D. Todos los derechos reservados.<br/>
+                Plaza Fontabella, Ciudad de Guatemala.
+            </div>
+<div class="flex gap-md">
+<a class="text-primary hover:opacity-80 transition-opacity font-label-md" href="#">Instagram</a>
+<a class="text-primary hover:opacity-80 transition-opacity font-label-md" href="#">WhatsApp</a>
+</div>
+</div>
+</footer>
+<script>
+        function switchTab(tabName) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // Reset all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-primary', 'font-bold', 'active');
+                btn.classList.add('text-on-surface-variant');
+                const indicator = btn.querySelector('.active-tab-indicator');
+                if (indicator) indicator.remove();
+            });
+
+            // Show selected content
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            
+            // Set active button
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.add('text-primary', 'font-bold', 'active');
+            activeBtn.classList.remove('text-on-surface-variant');
+            
+            const indicator = document.createElement('span');
+            indicator.className = 'absolute active-tab-indicator';
+            activeBtn.appendChild(indicator);
+        }
+    </script>
+</body></html>

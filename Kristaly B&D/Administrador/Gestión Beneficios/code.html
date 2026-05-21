@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gestión de Beneficios - KristalyB&amp;D</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e4e2e1",
+                    "primary": "#685681",
+                    "primary-fixed": "#ecdcff",
+                    "surface-bright": "#fcf9f8",
+                    "inverse-primary": "#d3beef",
+                    "surface-container-low": "#f6f3f2",
+                    "on-primary-container": "#493962",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#ffd8e7",
+                    "on-background": "#1b1c1c",
+                    "background": "#fcf9f8",
+                    "primary-container": "#b8a4d4",
+                    "on-tertiary-fixed": "#350e18",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#62323c",
+                    "on-surface-variant": "#49454d",
+                    "on-primary-fixed-variant": "#4f3f68",
+                    "secondary": "#795465",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e4e2e1",
+                    "tertiary-fixed": "#ffd9df",
+                    "on-secondary-fixed-variant": "#5f3c4d",
+                    "on-secondary-container": "#7a5465",
+                    "surface-container-high": "#eae7e7",
+                    "on-error": "#ffffff",
+                    "tertiary": "#844f5a",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#685681",
+                    "on-surface": "#1b1c1c",
+                    "on-tertiary-fixed-variant": "#693842",
+                    "on-secondary-fixed": "#2e1221",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#23133a",
+                    "inverse-on-surface": "#f3f0f0",
+                    "secondary-fixed-dim": "#e9bacd",
+                    "primary-fixed-dim": "#d3beef",
+                    "secondary-container": "#fecde1",
+                    "outline-variant": "#cbc4ce",
+                    "surface-dim": "#dcd9d9",
+                    "surface-container": "#f0eded",
+                    "inverse-surface": "#303030",
+                    "tertiary-fixed-dim": "#f8b4c0",
+                    "tertiary-container": "#dc9ba7",
+                    "surface": "#fcf9f8",
+                    "outline": "#7b757e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "120px",
+                    "md": "24px",
+                    "xl": "80px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "h3": ["Playfair Display"],
+                    "h2": ["Playfair Display"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "h1-mobile": ["Playfair Display"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "h1": ["Playfair Display"],
+                    "body-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h1-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #FDFBF7; }
+        .soft-glow { box-shadow: 0 10px 30px -5px rgba(104, 86, 129, 0.1); }
+        .card-hover:hover { transform: translateY(-4px); transition: all 0.3s ease-in-out; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24; }
+        .glass-header { backdrop-filter: blur(8px); background: rgba(252, 249, 248, 0.8); }
+        .gradient-btn { background: linear-gradient(135deg, #b8a4d4 0%, #f4c4d8 100%); }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 glass-header shadow-sm flex justify-between items-center px-margin-desktop py-4 w-full">
+<div class="font-h2 text-h2 text-primary">KristalyB&amp;D</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300 pb-1" href="#">Dashboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300 pb-1" href="#">Citas</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300 pb-1" href="#">Clientas</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300 pb-1" href="#">Servicios</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary font-bold pb-1" href="#">Beneficios</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300 pb-1" href="#">Insights</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl cursor-pointer">notifications</span>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Administradora" data-alt="A professional portrait of a woman in a high-end beauty salon setting, with soft, elegant studio lighting that highlights her professional appearance. She has a warm, confident expression, fitting the brand's 'calm confidence' persona. The background is a blurred, minimalist interior with creamy off-white tones and subtle hints of lavender and soft pink decor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCAsOGq3ZUtDhdgcj3-Suz4W45G1HNkUcFwLTuHV8k-bjM5cbm_fu-kX_OwbM-Pdk2bU8dUTXN-p7dtKqMA6NKbZwccg8E4kgJlTPHMPVKY3df31SM7IQOzDsqkPt1PXoXdDqJrX11PgkUg2lHDyFE-xuzg8_n4Q221EBJoftvOyIHdQAdL1y6eFI5bRkVc85wIQJUfrKGRgG74gjtUD2L5OPsS3Q_Eof6KvaOyPn5zL3UELG5pRhWg6sb10aoz9-JtBmRIHxEgJU"/>
+</div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop py-lg space-y-xl">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-end gap-6">
+<div class="space-y-2">
+<h1 class="font-h1 text-h1 text-on-surface">Catálogo de Beneficios</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Administra el programa de fidelización, configura nuevas recompensas y supervisa el canje de puntos de tus clientas preferidas.</p>
+</div>
+<button class="gradient-btn text-white px-8 py-3 rounded-full font-label-md text-label-md shadow-lg flex items-center gap-2 transform transition-transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 400">add</span>
+                Nuevo beneficio
+            </button>
+</div>
+<!-- Grid de Beneficios -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-white p-md rounded-xl soft-glow card-hover border border-surface-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300">brush</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Activo</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-2">Diseño extra gratis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Incluye decoración sencilla en dos uñas por sesión.</p>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-3xl font-bold text-primary">50</span>
+<span class="font-label-md text-label-md text-primary-container">PUNTOS</span>
+</div>
+</div>
+<div class="border-t border-surface-variant pt-4 flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">42 canjes este mes</span>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-outline">edit</span></button>
+<button class="p-2 hover:bg-error-container text-error rounded-lg transition-colors"><span class="material-symbols-outlined">visibility_off</span></button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-md rounded-xl soft-glow card-hover border border-surface-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300">percent</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Activo</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-2">10% descuento</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Aplica en cualquier servicio de manicura o pedicura completa.</p>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-3xl font-bold text-primary">100</span>
+<span class="font-label-md text-label-md text-primary-container">PUNTOS</span>
+</div>
+</div>
+<div class="border-t border-surface-variant pt-4 flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">85 canjes este mes</span>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-outline">edit</span></button>
+<button class="p-2 hover:bg-error-container text-error rounded-lg transition-colors"><span class="material-symbols-outlined">visibility_off</span></button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white p-md rounded-xl soft-glow card-hover border border-surface-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300">payments</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Activo</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-2">Q50 descuento</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Cupón de descuento directo sobre el total de la cuenta.</p>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-3xl font-bold text-primary">150</span>
+<span class="font-label-md text-label-md text-primary-container">PUNTOS</span>
+</div>
+</div>
+<div class="border-t border-surface-variant pt-4 flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">128 canjes este mes</span>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-outline">edit</span></button>
+<button class="p-2 hover:bg-error-container text-error rounded-lg transition-colors"><span class="material-symbols-outlined">visibility_off</span></button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white p-md rounded-xl soft-glow card-hover border border-surface-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300">spa</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Activo</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-2">Pedicure gratis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Servicio de pedicure spa con esmaltado tradicional incluido.</p>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-3xl font-bold text-primary">250</span>
+<span class="font-label-md text-label-md text-primary-container">PUNTOS</span>
+</div>
+</div>
+<div class="border-t border-surface-variant pt-4 flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">15 canjes este mes</span>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-outline">edit</span></button>
+<button class="p-2 hover:bg-error-container text-error rounded-lg transition-colors"><span class="material-symbols-outlined">visibility_off</span></button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-white p-md rounded-xl soft-glow card-hover border border-surface-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300">front_hand</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Activo</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-2">Uñas de gel gratis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Set completo de esmaltado en gel sobre uña natural.</p>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-3xl font-bold text-primary">400</span>
+<span class="font-label-md text-label-md text-primary-container">PUNTOS</span>
+</div>
+</div>
+<div class="border-t border-surface-variant pt-4 flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">9 canjes este mes</span>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-outline">edit</span></button>
+<button class="p-2 hover:bg-error-container text-error rounded-lg transition-colors"><span class="material-symbols-outlined">visibility_off</span></button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-white p-md rounded-xl soft-glow card-hover border border-surface-variant flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300">diamond</span>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm">Activo</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-2">Uñas acrílicas gratis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Aplicación de set nuevo de uñas acrílicas tamaño M.</p>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-3xl font-bold text-primary">600</span>
+<span class="font-label-md text-label-md text-primary-container">PUNTOS</span>
+</div>
+</div>
+<div class="border-t border-surface-variant pt-4 flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">5 canjes este mes</span>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-outline">edit</span></button>
+<button class="p-2 hover:bg-error-container text-error rounded-lg transition-colors"><span class="material-symbols-outlined">visibility_off</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Redemption Table Section -->
+<section class="space-y-6">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<h2 class="font-h2 text-h2 text-on-surface">Códigos de canje activos</h2>
+<button class="border-2 border-primary text-primary px-6 py-2 rounded-full font-label-md text-label-md hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 400">qr_code_scanner</span>
+                    Validar código
+                </button>
+</div>
+<div class="bg-white rounded-xl soft-glow overflow-hidden border border-surface-variant">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Clienta</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Beneficio</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Código</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Generado</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Expira</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Estado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-xs">MA</div>
+<span class="font-body-md text-on-surface">María Aguilar</span>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Diseño extra gratis</td>
+<td class="px-6 py-4 font-label-md text-primary font-bold">CNJ-X8K2-2026</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">12 May, 2024</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">19 May, 2024</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container text-primary px-3 py-1 rounded-full font-label-sm text-label-sm">Confirmada</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center font-bold text-xs">LV</div>
+<span class="font-body-md text-on-surface">Lucía Villatoro</span>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">10% descuento</td>
+<td class="px-6 py-4 font-label-md text-primary font-bold">CNJ-B4M9-9182</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">14 May, 2024</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">21 May, 2024</td>
+<td class="px-6 py-4">
+<span class="bg-[#FFE4CC] text-[#854D0E] px-3 py-1 rounded-full font-label-sm text-label-sm">Pendiente</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-xs">SC</div>
+<span class="font-body-md text-on-surface">Sofía Castillo</span>
+</td>
+<td class="px-6 py-4 font-body-md text-on-surface">Q50 descuento</td>
+<td class="px-6 py-4 font-label-md text-primary font-bold">CNJ-R1Z7-4055</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">15 May, 2024</td>
+<td class="px-6 py-4 font-body-md text-on-surface-variant">22 May, 2024</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container text-primary px-3 py-1 rounded-full font-label-sm text-label-sm">Confirmada</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low flex flex-col md:flex-row justify-between items-center px-margin-desktop py-xl w-full">
+<div class="mb-6 md:mb-0">
+<div class="font-h3 text-h3 text-on-surface mb-2">KristalyB&amp;D</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Elegancia natural y calidez profesional en el corazón de Guatemala.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-12 items-center text-center md:text-left">
+<div class="space-y-2">
+<h4 class="font-label-md text-label-md text-primary uppercase">Contacto</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">WhatsApp: +502 5555-0123</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Guatemala City, Zona 10</p>
+</div>
+<div class="flex gap-4">
+<a class="p-2 bg-white rounded-full soft-glow text-primary hover:scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined">camera_alt</span>
+</a>
+<a class="p-2 bg-white rounded-full soft-glow text-primary hover:scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined">chat</span>
+</a>
+</div>
+</div>
+<div class="mt-12 md:mt-0 border-t md:border-t-0 pt-8 md:pt-0 w-full md:w-auto text-center md:text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 KristalyB&amp;D. Todos los derechos reservados.</p>
+<div class="mt-2 flex justify-center md:justify-end gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity duration-300" href="#">Ubicación</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity duration-300" href="#">WhatsApp</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline transition-opacity duration-300" href="#">Instagram</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and subtle effects
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.boxShadow = '0 20px 40px -10px rgba(104, 86, 129, 0.15)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.boxShadow = '0 10px 30px -5px rgba(104, 86, 129, 0.1)';
+            });
+        });
+
+        // Sticky header background transition
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

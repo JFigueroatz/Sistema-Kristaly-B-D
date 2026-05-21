@@ -1,0 +1,31 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-kristaly-lila: #B8A4D4;
+  --color-kristaly-rosa: #F4C4D8;
+  --color-kristaly-coral: #F8B4C0;
+  --color-kristaly-fondo: #FDFBF7;
+  --color-kristaly-lila-dark: #9B85C0;
+  --font-playfair: "Playfair Display", serif;
+  --font-poppins: "Poppins", sans-serif;
+  --radius-card: 12px;
+  --radius-btn: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-poppins);
+  background-color: var(--color-kristaly-fondo);
+  color: #3d3d3d;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-playfair);
+}

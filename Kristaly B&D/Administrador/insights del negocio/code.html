@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Insights del Negocio | KristalyB&amp;D</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#62323c",
+                        "on-primary-fixed-variant": "#4f3f68",
+                        "tertiary-fixed": "#ffd9df",
+                        "secondary-container": "#fecde1",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e4e2e1",
+                        "on-surface-variant": "#49454d",
+                        "primary-fixed-dim": "#d3beef",
+                        "on-background": "#1b1c1c",
+                        "secondary-fixed": "#ffd8e7",
+                        "on-secondary-container": "#7a5465",
+                        "on-primary-container": "#493962",
+                        "background": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "surface": "#fcf9f8",
+                        "secondary": "#795465",
+                        "inverse-surface": "#303030",
+                        "on-secondary-fixed-variant": "#5f3c4d",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0f0",
+                        "inverse-primary": "#d3beef",
+                        "on-tertiary-fixed-variant": "#693842",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#2e1221",
+                        "surface-tint": "#685681",
+                        "surface-container": "#f0eded",
+                        "outline": "#7b757e",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#cbc4ce",
+                        "on-tertiary-fixed": "#350e18",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#23133a",
+                        "tertiary-fixed-dim": "#f8b4c0",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#e9bacd",
+                        "tertiary-container": "#dc9ba7",
+                        "surface-container-low": "#f6f3f2",
+                        "primary-fixed": "#ecdcff",
+                        "primary-container": "#b8a4d4",
+                        "primary": "#685681",
+                        "surface-container-high": "#eae7e7",
+                        "on-surface": "#1b1c1c",
+                        "tertiary": "#844f5a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "lg": "48px",
+                        "margin-desktop": "120px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Playfair Display"],
+                        "h2": ["Playfair Display"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "h1-mobile": ["Playfair Display"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "h1": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "h1-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #fcf9f8; color: #1b1c1c; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .soft-glow { box-shadow: 0 10px 30px -10px rgba(184, 164, 212, 0.15); }
+        .gradient-primary { background: linear-gradient(135deg, #b8a4d4 0%, #f4c4d8 100%); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .active-link { border-bottom: 2px solid #685681; font-weight: 700; color: #685681; padding-bottom: 4px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky bg-surface shadow-sm z-50 flex justify-between items-center px-6 md:px-margin-desktop py-4 max-w-full">
+<div class="font-h3 text-h3 text-primary tracking-tight">KristalyB&amp;D</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Citas</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Clientas</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Servicios</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Beneficios</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1 font-bold" href="#">Insights</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">workspace_premium</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary-container">
+<img alt="Admin profile" data-alt="A professional headshot of a sophisticated woman with a friendly smile, set against a soft-focus studio background with warm, professional lighting. She represents the owner of a premium beauty salon, embodying elegance and approachability in a minimalist light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIWDQNr7_NSBG8DPbTYhiQHjMCS1PHV_XLyGBnX6ERlC-9iDpY5uGOaTaC1A5-9PizNXgiE1fcLdnzoX3KHb3mLccsU9xbXbnR45K0CGeKKZmEo9n1KlzFt72MWYtkWgfZ-5nVndHdA6ID8G4xj0eFpptWMQta9457iTO74hEWmRvfKWgOFmHiLAMvXL6bBWyiOvwymWYM2V7sOggGTGQ9utOuyaUj2e8z9A2eHrgrjGwFoySLdHc4Za9_rN4bMl_FAUzj9oSOOBk"/>
+</div>
+</div>
+</header>
+<main class="flex-grow px-6 md:px-margin-desktop py-md">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-xl">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h1 class="font-h2 text-h2 text-on-surface">Insights del Negocio</h1>
+<p class="font-body-md text-on-surface-variant">Analítica avanzada impulsada por IA para tu salón.</p>
+</div>
+</div>
+<button class="gradient-primary text-white font-label-md text-label-md px-6 py-3 rounded-xl soft-glow hover:scale-105 transition-transform duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">magic_button</span>
+                Generar nuevo análisis
+            </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Section 1: Clientas en Riesgo -->
+<section class="lg:col-span-4 space-y-gutter">
+<div class="bg-surface-container-lowest border-2 border-orange-200 rounded-xl p-md soft-glow">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-orange-500">warning</span>
+<h2 class="font-h3 text-h3 text-on-surface">Clientas en Riesgo</h2>
+</div>
+<div class="space-y-4">
+<!-- Client 1 -->
+<div class="flex items-center justify-between p-3 bg-background rounded-lg border border-surface-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold">CR</div>
+<div>
+<p class="font-label-md text-on-surface">Carla Rodríguez</p>
+<p class="text-xs text-on-surface-variant">Última cita: hace 45 días</p>
+</div>
+</div>
+<button class="p-2 text-primary hover:bg-primary-container/20 rounded-full transition-colors" onclick="openModal('Carla Rodríguez')">
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+</div>
+<!-- Client 2 -->
+<div class="flex items-center justify-between p-3 bg-background rounded-lg border border-surface-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold">IC</div>
+<div>
+<p class="font-label-md text-on-surface">Isabela Castro</p>
+<p class="text-xs text-on-surface-variant">Última cita: hace 38 días</p>
+</div>
+</div>
+<button class="p-2 text-primary hover:bg-primary-container/20 rounded-full transition-colors" onclick="openModal('Isabela Castro')">
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-primary text-primary font-label-md rounded-lg hover:bg-primary/5 transition-colors">
+                        Ver todas las alertas
+                    </button>
+</div>
+<!-- Section 4: Sugerencias Estratégicas -->
+<div class="gradient-primary rounded-xl p-md text-white soft-glow">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h2 class="font-label-md text-lg">Sugerencias de IA</h2>
+</div>
+<ul class="space-y-4 text-sm font-body-md opacity-90">
+<li class="flex gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                            Incrementar stock de tonos "Nude" para la temporada de bodas próxima.
+                        </li>
+<li class="flex gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                            Crear paquete "Soft Gel + Spa" para los martes de baja afluencia.
+                        </li>
+<li class="flex gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                            Lanzar campaña de referidos dirigida al Top 5% de clientas.
+                        </li>
+</ul>
+</div>
+</section>
+<!-- Section 2: Servicios Populares -->
+<section class="lg:col-span-5 space-y-gutter">
+<div class="bg-surface-container-lowest rounded-xl p-md soft-glow h-full flex flex-col">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-h3 text-h3 text-on-surface">Servicios Populares</h2>
+<span class="text-xs font-label-md text-on-surface-variant bg-surface-variant px-2 py-1 rounded">Este Mes</span>
+</div>
+<div class="flex-grow space-y-6">
+<!-- Bar 1 -->
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-label-md">Uñas Acrílicas</span>
+<span class="font-bold">42 ventas</span>
+</div>
+<div class="w-full bg-surface-variant h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+<!-- Bar 2 -->
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-label-md">Soft Gel</span>
+<span class="font-bold">38 ventas</span>
+</div>
+<div class="w-full bg-surface-variant h-3 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[78%] rounded-full"></div>
+</div>
+</div>
+<!-- Bar 3 -->
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-label-md">Manicura Rusa</span>
+<span class="font-bold">25 ventas</span>
+</div>
+<div class="w-full bg-surface-variant h-3 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full w-[55%] rounded-full"></div>
+</div>
+</div>
+<!-- Bar 4 -->
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-label-md">Esmaltado Permanente</span>
+<span class="font-bold">18 ventas</span>
+</div>
+<div class="w-full bg-surface-variant h-3 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full w-[40%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 p-4 bg-primary-container/10 border border-primary-container/30 rounded-lg">
+<p class="text-sm font-body-md text-on-primary-container italic">
+<span class="font-bold">Recomendación IA:</span> El servicio de Soft Gel ha crecido un 15% semanal. Considera habilitar una oferta limitada de "Retoque Flash" para fidelizar este segmento.
+                        </p>
+</div>
+</div>
+</section>
+<!-- Section 3: Top Clientas -->
+<section class="lg:col-span-3">
+<div class="bg-surface-container-lowest rounded-xl p-md soft-glow h-full flex flex-col">
+<h2 class="font-h3 text-h3 text-on-surface mb-6">Top Clientas</h2>
+<!-- Podio Simple -->
+<div class="flex flex-col gap-6 flex-grow">
+<div class="flex items-center gap-4 relative">
+<div class="w-12 h-12 rounded-full border-2 border-yellow-400 p-0.5">
+<img alt="Top Client 1" class="rounded-full" data-alt="A portrait of a elegant young woman with a warm expression, characterized by soft natural lighting and a high-end beauty salon atmosphere. The background is minimally decorated with muted pastels, emphasizing a clean, professional, and feminine aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABu1WThRQOCoZ50RWjJSWoo7YkndXZUr92Z6yqtx71tmM2W6ndSXR5nG-Lu6T8UFko46l-2vacXS8-QHz_k1o4ME_agiV4yQCXeSbLTxkzSvLhsbe74gwzwFe5J22fRSD4tYuVQtan6opttsvvzn93aHIpDmxlM82Q8DEW01akeaEc7tAVUyrBTBp_g418NBg9qKgY8Go2CvsNknMyTQ_g4rNCoIx9wBVqkwzhDQSwFM4SZyRLvpVPfVQM2ChlicdktwAa7v_Qh7U"/>
+</div>
+<div>
+<p class="font-label-md text-on-surface">María López</p>
+<p class="text-xs text-primary font-bold">#1 • 5 visitas este mes</p>
+</div>
+<span class="absolute right-0 top-0 text-2xl">👑</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between text-sm border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">2. Elena Méndez</span>
+<span class="font-label-md">Q1,250</span>
+</div>
+<div class="flex items-center justify-between text-sm border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">3. Sofía García</span>
+<span class="font-label-md">Q1,100</span>
+</div>
+<div class="flex items-center justify-between text-sm border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">4. Daniela Ruiz</span>
+<span class="font-label-md">Q950</span>
+</div>
+<div class="flex items-center justify-between text-sm border-b border-surface-variant pb-2">
+<span class="text-on-surface-variant">5. Carmen Ortiz</span>
+<span class="font-label-md">Q880</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-secondary text-white font-label-md rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                        Enviar agradecimientos
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container py-lg px-6 md:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-center w-full gap-4">
+<div class="font-h3 text-h3 text-primary">KristalyB&amp;D</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">
+                © 2024 KristalyB&amp;D. Todos los derechos reservados. Guatemala City.
+            </div>
+<div class="flex gap-6">
+<a class="text-primary hover:opacity-80 transition-opacity font-label-md" href="#">Instagram</a>
+<a class="text-primary hover:opacity-80 transition-opacity font-label-md" href="#">WhatsApp</a>
+</div>
+</div>
+</footer>
+<!-- Modal: Mensaje de Reactivación -->
+<div class="fixed inset-0 z-[60] hidden bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" id="ai-modal">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-2xl p-md soft-glow animate-in fade-in zoom-in duration-300">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-h3 text-h3 text-on-surface">Mensaje Persuasivo</h3>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="bg-surface-container p-4 rounded-xl mb-6">
+<p class="text-xs font-label-md text-primary mb-2 uppercase tracking-wider">Borrador para <span id="modal-client-name">Carla Rodríguez</span></p>
+<div class="font-body-md text-on-surface-variant italic leading-relaxed" id="message-content">
+                    "¡Hola <span class="font-bold text-on-surface">Carla</span>! Te extrañamos en KristalyB&amp;D. ✨ Notamos que hace tiempo no consientes tus manos. Queremos invitarte a conocer nuestra nueva colección de tonos 'Soft Lilac' con un <span class="font-bold text-primary">15% de descuento</span> exclusivo en tu próxima cita de esta semana. ¿Te gustaría que te reservemos un espacio?"
+                </div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="py-3 border border-outline-variant text-on-surface-variant font-label-md rounded-xl hover:bg-surface-variant transition-colors" onclick="closeModal()">
+                    Descartar
+                </button>
+<button class="py-3 gradient-primary text-white font-label-md rounded-xl hover:scale-[1.02] transition-transform" onclick="closeModal()">
+                    Copiar y Enviar
+                </button>
+</div>
+</div>
+</div>
+<script>
+        function openModal(name) {
+            const modal = document.getElementById('ai-modal');
+            const clientSpan = document.getElementById('modal-client-name');
+            const messageContent = document.getElementById('message-content');
+            
+            clientSpan.innerText = name;
+            
+            // Dynamic text based on name
+            if (name === 'Isabela Castro') {
+                messageContent.innerHTML = `"Hola <span class='font-bold text-on-surface'>Isabela</span>, esperamos que estés muy bien. ✨ En KristalyB&D tenemos un espacio especial para ti. Como clienta frecuente, nos encantaría ofrecerte un tratamiento hidratante de cortesía en tu próximo servicio de Soft Gel. ¿Qué tal te queda el jueves por la tarde?"`;
+            } else {
+                messageContent.innerHTML = `"¡Hola <span class='font-bold text-on-surface'>Carla</span>! Te extrañamos en KristalyB&D. ✨ Notamos que hace tiempo no consientes tus manos. Queremos invitarte a conocer nuestra nueva colección de tonos 'Soft Lilac' con un <span class='font-bold text-primary'>15% de descuento</span> exclusivo en tu próxima cita de esta semana. ¿Te gustaría que te reservemos un espacio?"`;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('ai-modal').classList.add('hidden');
+        }
+
+        // Atmospheric micro-interaction
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#7b757e",
+                    "secondary-fixed-dim": "#e9bacd",
+                    "inverse-on-surface": "#f3f0f0",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-variant": "#e4e2e1",
+                    "on-secondary-fixed-variant": "#5f3c4d",
+                    "secondary": "#795465",
+                    "background": "#fcf9f8",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary-fixed": "#2e1221",
+                    "tertiary-fixed": "#ffd9df",
+                    "surface-tint": "#685681",
+                    "primary": "#685681",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#844f5a",
+                    "primary-fixed": "#ecdcff",
+                    "on-primary-fixed-variant": "#4f3f68",
+                    "inverse-surface": "#303030",
+                    "on-surface": "#1b1c1c",
+                    "tertiary-container": "#dc9ba7",
+                    "on-tertiary-fixed": "#350e18",
+                    "on-primary-fixed": "#23133a",
+                    "secondary-fixed": "#ffd8e7",
+                    "surface": "#fcf9f8",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-background": "#1b1c1c",
+                    "primary-fixed-dim": "#d3beef",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#49454d",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#fecde1",
+                    "outline-variant": "#cbc4ce",
+                    "inverse-primary": "#d3beef",
+                    "on-tertiary-fixed-variant": "#693842",
+                    "on-primary-container": "#493962",
+                    "on-tertiary-container": "#62323c",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#7a5465",
+                    "primary-container": "#b8a4d4",
+                    "surface-container": "#f0eded",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-bright": "#fcf9f8",
+                    "tertiary-fixed-dim": "#f8b4c0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "12px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "120px",
+                    "xs": "4px",
+                    "margin-mobile": "20px",
+                    "base": "8px",
+                    "sm": "12px",
+                    "xl": "80px",
+                    "md": "24px",
+                    "lg": "48px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "h1": ["Playfair Display"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "h3": ["Playfair Display"],
+                    "h2": ["Playfair Display"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "h1-mobile": ["Playfair Display"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h1-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            position: relative;
+        }
+        .active-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 20%;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #B8A4D4, #F4C4D8);
+            border-radius: 99px;
+        }
+        .soft-glow {
+            box-shadow: 0 10px 30px -10px rgba(184, 164, 212, 0.15);
+        }
+        .primary-gradient-btn {
+            background: linear-gradient(135deg, #B8A4D4 0%, #F4C4D8 100%);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .primary-gradient-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(184, 164, 212, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-bright dark:bg-surface-container-high shadow-sm fixed top-0 left-0 right-0 z-50">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-base max-w-full mx-auto">
+<div class="font-h2 text-h2 text-primary dark:text-primary-fixed-dim">KristalyB&amp;D</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Servicios</a>
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1" href="#">Citas</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Galería</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Nosotros</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer" data-icon="favorite">favorite</span>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Avatar de usuario" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a young woman with a serene expression, set against a soft-focus background of a luxury beauty salon. The lighting is warm and flattering, highlighting her healthy skin and natural makeup. The overall aesthetic is feminine, high-end, and elegant, consistent with a premium nail salon brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzUyuhS5vGTE-9ZTJU52X1o45Z9YPgsAM93ttU-2UfNSf6TvwKSyiHWU2dgSQHEsTHVtqhElVtXutEzEL3KfXtM0NQFpWg8VbjB1RF8JigNSm-NiK8vf24z2tgl_9qZTyT1HievfB-HO6NN36wPsowuNkmGbSf6SRj81wp_UMle0xFP1y7zil5GkDzVTWqo3R_bXxZJqnprXcJYfsLjOS665DS_1xuEpOonE1BRmFtqc6ETceo3M4UjjkHexhgLh0myHDvkwcZvQM"/>
+</div>
+</div>
+</nav>
+</header>
+<main class="flex-grow pt-32 pb-xl px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-lg text-center md:text-left">
+<h1 class="font-h1 text-h1-mobile md:text-h1 text-primary mb-xs">Mis citas</h1>
+<p class="font-body-md text-on-surface-variant opacity-80">Gestiona tus momentos de cuidado personal.</p>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex border-b border-outline-variant mb-lg overflow-x-auto gap-lg whitespace-nowrap scrollbar-hide">
+<button class="font-label-md text-label-md text-primary active-tab py-base transition-all duration-300">Próximas</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary py-base transition-all duration-300">Pasadas</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary py-base transition-all duration-300">Canceladas</button>
+</div>
+<!-- Appointments Grid/List -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1: Confirmada -->
+<div class="bg-surface-container-lowest rounded-xl p-md soft-glow border border-surface-container hover:translate-y-[-4px] transition-all duration-300 group">
+<div class="flex justify-between items-start mb-md">
+<div class="flex flex-col items-center justify-center bg-primary-fixed text-primary px-sm py-xs rounded-lg min-w-[70px]">
+<span class="font-h3 text-h3 leading-none">25</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">MAY</span>
+</div>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-sm py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Confirmada
+                    </span>
+</div>
+<div class="mb-md">
+<h3 class="font-h3 text-h3 text-primary mb-1">Uñas Acrílicas</h3>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md">10:00 AM - 12:00 PM</span>
+</div>
+</div>
+<div class="flex gap-sm mt-base pt-md border-t border-surface-container">
+<button class="flex-1 border-1.5 border-primary text-primary font-label-md py-sm rounded-lg hover:bg-primary-fixed transition-colors">Reagendar</button>
+<button class="flex-none p-sm border-1.5 border-outline-variant text-outline rounded-lg hover:text-error hover:border-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Confirmada -->
+<div class="bg-surface-container-lowest rounded-xl p-md soft-glow border border-surface-container hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-md">
+<div class="flex flex-col items-center justify-center bg-primary-fixed text-primary px-sm py-xs rounded-lg min-w-[70px]">
+<span class="font-h3 text-h3 leading-none">28</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">MAY</span>
+</div>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-sm py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Confirmada
+                    </span>
+</div>
+<div class="mb-md">
+<h3 class="font-h3 text-h3 text-primary mb-1">Pedicure con Gel</h3>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md">02:30 PM - 04:00 PM</span>
+</div>
+</div>
+<div class="flex gap-sm mt-base pt-md border-t border-surface-container">
+<button class="flex-1 border-1.5 border-primary text-primary font-label-md py-sm rounded-lg hover:bg-primary-fixed transition-colors">Reagendar</button>
+<button class="flex-none p-sm border-1.5 border-outline-variant text-outline rounded-lg hover:text-error hover:border-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Pendiente -->
+<div class="bg-surface-container-lowest rounded-xl p-md soft-glow border border-surface-container hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-md">
+<div class="flex flex-col items-center justify-center bg-primary-fixed text-primary px-sm py-xs rounded-lg min-w-[70px]">
+<span class="font-h3 text-h3 leading-none">02</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">JUN</span>
+</div>
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-sm py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="pending" style="font-variation-settings: 'FILL' 1;">pending</span>
+                        Pendiente
+                    </span>
+</div>
+<div class="mb-md">
+<h3 class="font-h3 text-h3 text-primary mb-1">Soft Gel</h3>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md">11:00 AM - 12:30 PM</span>
+</div>
+</div>
+<div class="flex gap-sm mt-base pt-md border-t border-surface-container">
+<button class="flex-1 border-1.5 border-primary text-primary font-label-md py-sm rounded-lg hover:bg-primary-fixed transition-colors">Reagendar</button>
+<button class="flex-none p-sm border-1.5 border-outline-variant text-outline rounded-lg hover:text-error hover:border-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Add New Appointment Ghost Card -->
+<button class="border-2 border-dashed border-outline-variant rounded-xl p-md flex flex-col items-center justify-center gap-sm hover:border-primary hover:bg-surface-container transition-all group min-h-[220px]">
+<div class="w-12 h-12 rounded-full bg-surface-container group-hover:bg-primary-container flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="add">add</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary">Nueva Cita</span>
+</button>
+</div>
+<!-- Call to Action Banner -->
+<section class="mt-xl p-lg rounded-xl bg-surface-container-low flex flex-col md:flex-row items-center gap-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary-container opacity-20 rounded-full translate-x-32 translate-y-[-32px]"></div>
+<div class="relative z-10 flex-1">
+<h2 class="font-h2 text-h2 text-primary mb-base">¿Lista para un cambio?</h2>
+<p class="font-body-md text-on-surface-variant max-w-md">Descubre nuestros nuevos diseños de temporada y reserva tu próxima experiencia de belleza.</p>
+</div>
+<button class="primary-gradient-btn text-white font-label-md px-lg py-md rounded-full shadow-lg relative z-10 flex items-center gap-base">
+                Reservar Ahora
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-highest w-full px-margin-mobile md:px-margin-desktop py-xl flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<div class="font-h3 text-h3 text-primary dark:text-primary-fixed-dim">KristalyB&amp;D</div>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant text-center md:text-left max-w-xs">© 2024 KristalyB&amp;D. Todos los derechos reservados. Ciudad de Guatemala.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<a class="font-label-sm text-label-sm text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="font-label-sm text-label-sm text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors" href="#">WhatsApp</a>
+<a class="font-label-sm text-label-sm text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors" href="#">Políticas de Privacidad</a>
+<a class="font-label-sm text-label-sm text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors" href="#">Términos</a>
+</div>
+<div class="flex gap-base">
+<div class="w-10 h-10 rounded-full bg-surface-bright flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-secondary" data-icon="pin_drop">pin_drop</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-bright flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-secondary" data-icon="mail">mail</span>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('.rounded-xl').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Tab switching logic (Visual only)
+        const tabs = document.querySelectorAll('.active-tab, button.font-label-md.text-on-surface-variant');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('active-tab', 'text-primary');
+                    t.classList.add('text-on-surface-variant');
+                });
+                tab.classList.add('active-tab', 'text-primary');
+                tab.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

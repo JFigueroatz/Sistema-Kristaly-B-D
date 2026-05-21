@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard | KristalyB&amp;D</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Use the provided Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#7b757e",
+                    "secondary-fixed-dim": "#e9bacd",
+                    "inverse-on-surface": "#f3f0f0",
+                    "surface-container-highest": "#e4e2e1",
+                    "surface-variant": "#e4e2e1",
+                    "on-secondary-fixed-variant": "#5f3c4d",
+                    "secondary": "#795465",
+                    "background": "#fcf9f8",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary-fixed": "#2e1221",
+                    "tertiary-fixed": "#ffd9df",
+                    "surface-tint": "#685681",
+                    "primary": "#685681",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#844f5a",
+                    "primary-fixed": "#ecdcff",
+                    "on-primary-fixed-variant": "#4f3f68",
+                    "inverse-surface": "#303030",
+                    "on-surface": "#1b1c1c",
+                    "tertiary-container": "#dc9ba7",
+                    "on-tertiary-fixed": "#350e18",
+                    "on-primary-fixed": "#23133a",
+                    "secondary-fixed": "#ffd8e7",
+                    "surface": "#fcf9f8",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-background": "#1b1c1c",
+                    "primary-fixed-dim": "#d3beef",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#49454d",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#fecde1",
+                    "outline-variant": "#cbc4ce",
+                    "inverse-primary": "#d3beef",
+                    "on-tertiary-fixed-variant": "#693842",
+                    "on-primary-container": "#493962",
+                    "on-tertiary-container": "#62323c",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#7a5465",
+                    "primary-container": "#b8a4d4",
+                    "surface-container": "#f0eded",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-bright": "#fcf9f8",
+                    "tertiary-fixed-dim": "#f8b4c0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "120px",
+                    "xs": "4px",
+                    "margin-mobile": "20px",
+                    "base": "8px",
+                    "sm": "12px",
+                    "xl": "80px",
+                    "md": "24px",
+                    "lg": "48px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "h1": ["Playfair Display"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "h3": ["Playfair Display"],
+                    "h2": ["Playfair Display"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "h1-mobile": ["Playfair Display"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h1-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-glow {
+            box-shadow: 0 10px 30px -10px rgba(104, 86, 129, 0.15);
+        }
+        .lila-rosa-gradient {
+            background: linear-gradient(135deg, #B8A4D4 0%, #F4C4D8 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="sticky top-0 z-50 bg-surface-bright dark:bg-surface-container-high shadow-sm flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-base max-w-full mx-auto">
+<div class="font-h2 text-h2 text-primary dark:text-primary-fixed-dim">KristalyB&amp;D</div>
+<div class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Servicios</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Citas</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Galería</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300" href="#">Nosotros</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform" data-icon="favorite">favorite</span>
+<img alt="Avatar de usuario" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwGxrnoosAI_0UyKrw9k7JQATtlbDTeAoaf8-UZSWuU94Orz3q0NLdlSfU8bYhFD2-0St_RYZIcBYiiMeWWzcf_PypFt_kYcuNhPDGSyoud-g-JncMMY4xb6wALakXrm-7zX8-Cs81YmNIp3NTHOa338pXsyfgW_nYUPLRhxOJaryVZDfuurq913-J2IpQ1IVa6HnJIqJu0wAAbxpVdtMhtYBr8-6R8W4i8lU9G5Jmi0cvrNMzc2CN8QOIEBdQfTytXUyeI8DGYuE"/>
+</div>
+</nav>
+<main class="max-w-full mx-auto px-margin-mobile md:px-margin-desktop py-lg">
+<!-- Header Section -->
+<header class="mb-xl text-left">
+<h1 class="font-h1-mobile md:font-h1 text-h1-mobile md:text-h1 text-primary mb-xs">Hola, María ✨</h1>
+<p class="font-body-lg text-body-lg text-secondary">Bienvenida de nuevo a tu espacio Kristaly</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Points Card & Quick Actions -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Points Card -->
+<div class="lila-rosa-gradient p-md md:p-lg rounded-xl text-white soft-glow relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h3 class="font-label-md text-label-md uppercase tracking-wider opacity-90 mb-xs">Puntos Acumulados</h3>
+<p class="font-h2 text-h2 font-bold">1,250 puntos disponibles</p>
+</div>
+<span class="material-symbols-outlined text-[48px] opacity-20 group-hover:scale-110 transition-transform duration-500" data-icon="loyalty">loyalty</span>
+</div>
+<div class="mb-md">
+<div class="flex justify-between text-label-sm mb-xs">
+<span>Progreso a recompensa</span>
+<span>1,250 / 1,500</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-white h-full transition-all duration-1000 ease-out" style="width: 83.3%"></div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="font-body-md text-body-md">Te faltan 250 puntos para canjear Pedicure gratis</p>
+<button class="bg-white text-primary px-lg py-sm rounded-full font-label-md text-label-md hover:shadow-lg transition-all active:scale-95 duration-200">
+                                Ver beneficios
+                            </button>
+</div>
+</div>
+<!-- Decorative pattern -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+</div>
+<!-- Grid de 3 Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Agendar Cita -->
+<div class="bg-surface-container-lowest p-md rounded-xl soft-glow hover:translate-y-[-4px] transition-all duration-300 cursor-pointer flex flex-col items-center text-center group">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-sm group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+</div>
+<h4 class="font-h3 text-h3 text-primary text-[18px]">Agendar cita</h4>
+<p class="text-label-sm text-on-surface-variant mt-xs">Reserva tu próximo momento</p>
+</div>
+<!-- Ver Historial -->
+<div class="bg-surface-container-lowest p-md rounded-xl soft-glow hover:translate-y-[-4px] transition-all duration-300 cursor-pointer flex flex-col items-center text-center group">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-secondary mb-sm group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+</div>
+<h4 class="font-h3 text-h3 text-primary text-[18px]">Ver historial</h4>
+<p class="text-label-sm text-on-surface-variant mt-xs">Tus visitas anteriores</p>
+</div>
+<!-- Mis Recomendaciones -->
+<div class="bg-surface-container-lowest p-md rounded-xl soft-glow hover:translate-y-[-4px] transition-all duration-300 cursor-pointer flex flex-col items-center text-center group relative">
+<span class="absolute top-4 right-4 bg-secondary text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter">Nuevo</span>
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary mb-sm group-hover:bg-tertiary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="stars">stars</span>
+</div>
+<h4 class="font-h3 text-h3 text-primary text-[18px]">Mis recomendaciones</h4>
+<p class="text-label-sm text-on-surface-variant mt-xs">Tips personalizados para ti</p>
+</div>
+</div>
+<!-- Próxima Cita -->
+<section>
+<h3 class="font-h3 text-h3 text-primary mb-md">Tu Próxima Cita</h3>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden soft-glow flex flex-col md:flex-row">
+<div class="md:w-1/3 h-48 md:h-auto overflow-hidden">
+<img alt="Uñas Acrílicas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Close up of elegant acrylic nails with a minimalist artistic design, professional manicure setting, soft natural lighting, pastel aesthetic matching the KristalyB&amp;D brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRKC0-C_9y7Dpq2FlJkWYYrL6R_rCJ1z06BU1NwZuNWnaX3y732ohm0iRR1kKz4lX5OeD1rM3esQK1PgN_x__H_hdoyQBwfwgpwTCCmbGpdXurfiXG8_IeiZvObvjMtbsAUc8ha_Uyx0CCda1IbZvoic__qrkYjIVbnc761BOw5bw2q1uDsTRbiIwTgqnUqyBL5n8u042fC6cN_RNanMmVneKTcJR4xtKSI_FzCskhbPJ3bel6n5UuO-MKmrxFu_IVwZ1QKj8Da-Y"/>
+</div>
+<div class="md:w-2/3 p-md md:p-lg flex flex-col justify-center">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<span class="inline-block bg-secondary-container text-secondary text-[12px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-sm">Confirmada</span>
+<h4 class="font-h2 text-h2 text-primary">Uñas Acrílicas</h4>
+</div>
+<span class="material-symbols-outlined text-primary-container" data-icon="brush">brush</span>
+</div>
+<div class="grid grid-cols-2 gap-md mb-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="event">event</span>
+<span class="font-label-md text-label-md">Lunes 25 de Mayo</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md">10:00 AM - 12:00 PM</span>
+</div>
+</div>
+<div class="flex gap-md border-t border-outline-variant pt-md">
+<button class="border-[1.5px] border-primary text-primary px-lg py-sm rounded-full font-label-md text-label-md hover:bg-primary-fixed transition-all active:scale-95 duration-200">
+                                    Ver detalle
+                                </button>
+<button class="text-on-surface-variant hover:text-error px-md py-sm rounded-full font-label-md text-label-md transition-all">
+                                    Reprogramar
+                                </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Notifications Section -->
+<aside class="lg:col-span-4">
+<div class="bg-surface-container-low p-md md:p-lg rounded-xl h-full border border-outline-variant/30">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary" data-icon="notifications_active">notifications_active</span>
+<h3 class="font-h3 text-h3 text-primary text-[20px]">Notificaciones</h3>
+</div>
+<div class="space-y-md">
+<!-- Notif 1 -->
+<div class="flex gap-md p-sm rounded-lg hover:bg-white transition-colors cursor-pointer group">
+<div class="shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_reaction" data-weight="fill">add_reaction</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface font-semibold">¡Ganaste 150 puntos!</p>
+<p class="text-label-sm text-on-surface-variant">Por tu última visita en Pedicure Spa.</p>
+<span class="text-[10px] text-outline mt-xs block">Hace 2 horas</span>
+</div>
+</div>
+<!-- Notif 2 -->
+<div class="flex gap-md p-sm rounded-lg hover:bg-white transition-colors cursor-pointer group">
+<div class="shrink-0 w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface font-semibold">Cita confirmada</p>
+<p class="text-label-sm text-on-surface-variant">Tu cita para Uñas Acrílicas está lista.</p>
+<span class="text-[10px] text-outline mt-xs block">Hace 5 horas</span>
+</div>
+</div>
+<!-- Notif 3 -->
+<div class="flex gap-md p-sm rounded-lg hover:bg-white transition-colors cursor-pointer group">
+<div class="shrink-0 w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]" data-icon="sell" data-weight="fill">sell</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface font-semibold">Promoción exclusiva</p>
+<p class="text-label-sm text-on-surface-variant">2x1 en Esmaltado Permanente este jueves.</p>
+<span class="text-[10px] text-outline mt-xs block">Ayer</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-lg text-primary font-label-md text-label-md py-sm hover:underline">
+                        Ver todas las notificaciones
+                    </button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-highest w-full px-margin-mobile md:px-margin-desktop py-xl flex flex-col md:flex-row justify-between items-center gap-md mt-xl">
+<div class="flex flex-col gap-sm items-center md:items-start">
+<div class="font-h3 text-h3 text-primary dark:text-primary-fixed-dim">KristalyB&amp;D</div>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant max-w-xs text-center md:text-left">
+                Brindando elegancia y cuidado profesional en el corazón de Guatemala.
+            </p>
+</div>
+<div class="flex flex-col items-center gap-md">
+<div class="flex gap-lg">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors duration-300" href="#">Instagram</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors duration-300" href="#">WhatsApp</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors duration-300" href="#">Políticas de Privacidad</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors duration-300" href="#">Términos</a>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant">
+                © 2024 KristalyB&amp;D. Todos los derechos reservados. Ciudad de Guatemala.
+            </p>
+</div>
+</footer>
+<script>
+        // Optional micro-interaction for progress bar on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.querySelector('.bg-white.h-full');
+            if (progressBar) {
+                progressBar.style.width = '0%';
+                setTimeout(() => {
+                    progressBar.style.width = '83.3%';
+                }, 300);
+            }
+        });
+    </script>
+</body></html>
